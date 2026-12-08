@@ -4,6 +4,301 @@
     "Attachments": null,
     "AttachmentsArchive": null,
     "Body": {
+      "Content": "<p><b><b>What and why</b></b></p><p>We are updating the Microsoft Teams group chat experience for users in multi-tenant organizations (MTOs) to provide a more consistent experience across Teams clients. Currently, some group chats containing a mix of MTO and non-MTO users are blocked in Teams on desktop and the web, while those conversations can continue on mobile. With this change, users will be able to continue these mixed group chats on desktop and the web. Group chats containing only MTO users will continue to be blocked, and users can continue to use the <b><i>Switch chat</i></b> button to initiate a new chat in those scenarios.</p><p><b><b>Rollout schedule</b></b></p><ul><li><b>Public Preview:</b> Rollout began in early December 2026 and is expected to complete by mid-December 2026.</li><li><b>General Availability (Worldwide):</b> Rollout will begin in early January 2027 and is expected to complete by mid-January 2027.</li><li><b>General Availability (GCC High, DoD):</b> We are still finalizing a rollout schedule. Currently, rollout is tentatively planned to begin in February 2027. We will update this post with an updated rollout schedule once it has been finalized.</li></ul><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>Users who participate in group chats containing a mix of MTO and non-MTO users.</li></ul><p><i>Platforms and services</i></p><ul><li>Microsoft Teams for desktop and web.</li></ul><p><i>What will happen</i></p><ul><li>Users may regain the ability to send messages in existing mixed MTO group chats that were previously read-only on Teams desktop and the web.</li><li>Users will continue to see guidance in these chats and can use the existing <b><i>Switch chat</i></b> option to move to another conversation with the same participants.</li><li>The compose box will remain available if users choose to continue the current conversation.</li><li>Group chats containing only MTO users will continue to be blocked.</li><li>This change will bring the desktop and web behavior more closely in line with the existing mobile experience.</li></ul><p><b><b>Action required and recommendations</b></b></p><p>No admin action is required. We recommend that you inform your help desk and users about this change, particularly that some existing group chats that were previously read-only on Teams desktop and the web may become available for messaging again.</p><p><b><b>Learn more</b></b></p><ul><li>(To be updated) <a href=\"https://learn.microsoft.com/microsoft-365/enterprise/multitenant-org-faq?view=o365-worldwide\" rel=\"noopener noreferrer\" target=\"_blank\">Multitenant orgs FAQ - Microsoft 365 Enterprise | Microsoft Learn</a></li></ul><p><b><b>Compliance considerations</b></b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
+      "ContentType": "html"
+    },
+    "Category": "planForChange",
+    "Details": [
+      {
+        "Name": "Summary",
+        "Value": "Microsoft Teams will enable messaging in mixed multi-tenant organization (MTO) group chats on desktop and web, aligning with mobile behavior. Chats with only MTO users remain blocked. Rollout starts December 2026 (preview) and January 2027 (general). No admin action needed; inform users accordingly."
+      }
+    ],
+    "EndDateTime": "2027-03-05T08:00:00Z",
+    "HasAttachments": false,
+    "Id": "MC1583201",
+    "IsMajorChange": true,
+    "LastModifiedDateTime": "2026-12-07T23:02:06.403Z",
+    "Services": [
+      "Microsoft Teams"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2026-12-07T23:01:32Z",
+    "Tags": [
+      "Feature update",
+      "User impact"
+    ],
+    "Title": "Microsoft Teams: Mixed multi-tenant organization (MTO) group chats will support messaging on desktop and the web",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": null,
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
+      "Content": "<p><b><b>What and Why:</b></b></p><p>AI-powered meeting assistant bots, such as third-party transcription and note-taking services, are increasingly used in online meetings. While these tools can enhance productivity, organizations need visibility into their participation to help manage potential data security, privacy, and compliance risks.</p><p>Microsoft Teams already provides administrators with controls to detect external meeting bots and manage their access to meetings hosted in their organization.</p><p>To further strengthen organizational oversight, Microsoft Teams is introducing <b>new admin reporting and enhanced audit logs for external meeting bots</b>.</p><p>These capabilities will help administrators understand how frequently external bots attempt to join meetings, how detected bots are handled, and which bots are admitted into meetings. They will also provide additional information to support security investigations, compliance reviews, and meeting governance.</p><p><b><b>Rollout Schedule:</b></b></p><p>Targeted Release (Worldwide): We will begin rolling out late January 2027 and expect to complete by early February 2027.</p><p>General Availability (Worldwide): We will begin rolling out mid February 2027 and expect to complete by late February 2027.</p><p>General Availability (GCC): We will begin rolling out mid February 2027 and expect to complete by late February 2027.</p><p><b><b>Impact on Your Organization:</b></b></p><p><b>Who is affected</b></p><ul><li>Organizations using Microsoft Teams meetings.</li><li>Teams administrators responsible for meeting governance and security.</li><li>Security and compliance administrators who monitor and investigate meeting activity.</li></ul><p><b>What will happen</b></p><p>Microsoft Teams will introduce two enhancements to help organizations monitor and investigate external meeting bot activity.</p><p><b>1. New external bot activity reports in Teams admin center</b></p><p>A new reporting experience will be available in Teams admin center &gt; Analytics &amp; reports, providing visibility into external bots detected in meetings hosted by your organization.</p><p>Administrators will be able to:</p><ul><li>View bot detection activity: See the number of meetings where at least one external bot was detected attempting to join.</li><li>Monitor bot access outcomes: See how many detected bots were placed in the lobby, admitted into meetings, rejected from the lobby, or automatically blocked.</li><li>Analyze bot activity over time: Review trends to understand how external bot activity changes across the organization.</li><li>Filter and analyze reporting data: Review available information by dimensions such as meeting type, organizer, and bot identity, where available.</li><li>Export reporting data: Download report data for additional analysis and internal governance reviews.</li></ul><p>These reports will help administrators understand the prevalence of external bots in their meetings and assess how their organization's bot management policies are being applied.</p><p><b>2. Enhanced audit logs for external meeting bots</b></p><p>Microsoft Teams will also enhance meeting audit records available through Microsoft Purview portal to provide additional information about external bots identified during meetings.</p><p><i>MeetingParticipantDetail</i> in the <a href=\"https://learn.microsoft.com/purview/audit-log-activities#teams-activities\" rel=\"noopener noreferrer\" target=\"_blank\">Teams meeting audit logs</a> will contain a new property indicating whether the participant was identified as a bot in the specific meeting.</p><p>The enhanced audit information will help administrators:</p><ul><li>Identify meeting participants that Teams recognized as external bots.</li><li>Distinguish registered external bots from other detected bots, where this information is available.</li><li>Review available bot identification details, including the registered bot name, where applicable.</li><li>Correlate bot participation with existing meeting audit information to support investigations.</li></ul><p>These enhancements will help security and compliance administrators investigate external bot participation and review meeting activity using their existing audit workflows.</p><p><b>Important considerations</b></p><ul><li>These enhancements provide visibility into external bots identified by Microsoft Teams. Some external bots may remain undetected.</li><li>The reporting and audit capabilities don't change how external bots are admitted to or blocked from meetings.</li><li>Existing meeting policies continue to determine how detected bots are handled.</li><li>Audit and reporting information is subject to applicable data availability, retention, and administrator permissions.</li></ul><p><b><b>Action Required/Recommendations:</b></b></p><p>No immediate action is required. The new reporting and audit capabilities will become available as part of the rollout. However, we recommend that Teams administrators:</p><ol><li>Review existing bot management policies in Teams admin center to understand how detected external bots are currently configured to be handled in meetings hosted by your organization.</li><li>Identify reporting and governance needs for external meeting bots, including monitoring bot admissions and reviewing unwanted bot activity.</li><li>Review administrator access to Teams admin center reporting and Microsoft Purview Audit.</li><li>Inform security and compliance teams about the upcoming reporting and audit enhancements.</li><li>Update internal governance and investigation procedures to incorporate the new bot activity information when it becomes available.</li></ol><p><b><b>Compliance considerations:</b></b></p><p>No compliance considerations identified, review as appropriate for your organization.</p>",
+      "ContentType": "html"
+    },
+    "Category": "planForChange",
+    "Details": [
+      {
+        "Name": "RoadmapIds",
+        "Value": "582050"
+      },
+      {
+        "Name": "Summary",
+        "Value": "Microsoft Teams will introduce new admin reports and enhanced audit logs to monitor external meeting bots, providing visibility into bot detection, access outcomes, and activity trends. These tools support security, compliance, and governance by helping administrators investigate and manage external bot participation in meetings. Rollout begins January 2027."
+      },
+      {
+        "Name": "Platforms",
+        "Value": "Web"
+      }
+    ],
+    "EndDateTime": "2027-04-11T07:00:00Z",
+    "HasAttachments": false,
+    "Id": "MC1583198",
+    "IsMajorChange": false,
+    "LastModifiedDateTime": "2026-12-07T22:59:19.79Z",
+    "Services": [
+      "Microsoft Teams"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2026-12-07T22:59:01Z",
+    "Tags": [
+      "New feature",
+      "Admin impact"
+    ],
+    "Title": "External bot detection and activity reports in Admin Center",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": null,
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
+      "Content": "<p><b><b>What and Why:</b></b></p><p>Copilot Cowork can send, reply to, and forward email for users, both inside and outside your organization, and it asks for the user's approval before sending, so nothing goes out without their OK. Scheduled tasks carry over the approvals users give when they set them up, so recurring emails run on their own. If your organization wants more control, a new admin setting lets you require user approval for every external email, even from scheduled tasks, or block external sends entirely.</p><p><b><b>Rollout Schedule:</b></b></p><p>Frontier (Worldwide): We will begin rolling out in early December 2026 and expect to complete by early December 2026.</p><p>General Availability (Worldwide): We will begin rolling out in mid-December 2026 and expect to complete by late December 2026.</p><p><b><b>Impact on Your Organization:</b></b></p><ul><li>In the Microsoft 365 admin center, a new control will be available under Copilot &gt; Settings for Allow Copilot to send external emails on behalf of the user. It has three options:</li><li>Allow (default): Copilot asks the user to confirm before any email leaves your organization. For a recurring task, the user can approve once so the task doesn't stop on every run. That approval applies only to that task, and the user can revoke it at any time.</li><li>Require approval: The same review, but one-time approval for recurring tasks is turned off. Every external send needs its own confirmation, including every run of a recurring task.</li><li>Restrict: Cowork doesn't send email outside your organization. It writes the message, saves it to the user's Outlook drafts and tells the user why. The user can then review it and send it themselves.</li><li>If you choose Restrict, you can list external domains that Cowork can still email on behalf of the user. For that list you can choose Allow or Require approval.</li><li>What counts as external: Any address whose domain isn't one of your tenant's accepted domains, which is the same definition Exchange uses. The rules cover sends, replies, reply-alls and forwards. Drafts are always allowed.</li><li>When a message has several recipients: The strictest rule wins. If any recipient is blocked, the whole message is blocked. Cowork never quietly drops a recipient.</li><li>How it works with scheduled tasks: Under Require approval, the task completes every step up to the send and then waits for approval. The task owner gets a notification that the email is ready for review and shows the recipients, subject, body and attachments in the Cowork session, and can approve, edit or deny the send. Cowork never sends automatically when an approval times out; the email is saved as a draft and the task is marked \"Needs attention.\"</li></ul><p><b><b>Action Required/Recommendations:</b></b></p><ul><li>Cowork's default behavior allows users to send emails, including for automated/scheduled tasks.</li><li>If the default behavior doesn't meets your organization's compliance needs, explore which setting (Require approval or Restrict) is applicable.</li><li>If you choose Restrict, list any partner domains Cowork still needs to email.</li><li>Tell users that scheduled tasks may pause for approval and that blocked email will be saved to their drafts.</li><li>Check your existing Exchange domain lists so you understand how your organization has already defined internal domains.</li></ul><p><b><b>Compliance considerations:</b></b></p><p>No compliance considerations identified, review as appropriate for your organization.</p>",
+      "ContentType": "html"
+    },
+    "Category": "planForChange",
+    "Details": [
+      {
+        "Name": "Summary",
+        "Value": "Copilot Cowork can send external emails with user approval. New admin settings let organizations require approval for every external send, restrict external sends entirely, or allow exceptions for specific domains. Scheduled tasks may pause for approval, and blocked emails save as drafts. Rollout begins December 2026."
+      }
+    ],
+    "EndDateTime": "2027-01-25T08:00:00Z",
+    "HasAttachments": false,
+    "Id": "MC1583195",
+    "IsMajorChange": false,
+    "LastModifiedDateTime": "2026-12-07T22:57:43.54Z",
+    "Services": [
+      "Microsoft 365 suite"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2026-12-07T22:57:40Z",
+    "Tags": [
+      "New feature",
+      "Admin impact"
+    ],
+    "Title": "Restrict External Email sharing for Copilot",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": null,
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
+      "Content": "<p>Updated December 7, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b><b>What and why</b></b></p><p>To enhance security in Outlook on the web and new Outlook for Windows, we are updating the default list of blocked file types in OwaMailboxPolicy. As part of this update, the <code>.msix</code> and <code>.msixbundle</code> file types will be added to the BlockedFileTypes list in the default OWA Mailbox policy and any custom policies created in your tenant. Most organizations are not expected to be affected by this update because these file types are infrequently used. This update is part of our ongoing efforts to strengthen security and help protect organizations from potentially unsafe file attachments.</p><p><b><b>Rollout schedule</b></b></p><ul><li><b>General Availability (Worldwide, GCC, GCC High, DoD):</b> Rollout begins in early January 2027 (previously early December 2026) and is expected to complete by late January 2027 (previously mid-December 2026).</li></ul><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>Exchange Online administrators who manage OWA mailbox policies</li><li>Users who send or receive <code>.msix</code> or <code>.msixbundle</code> attachments in Outlook on the web or new Outlook for Windows</li></ul><p><i>Platforms and services</i></p><ul><li>Outlook for the web</li><li>New Outlook for Windows</li><li>Exchange Online</li></ul><p><i>What will happen</i></p><ul><li>The <code>.msix</code> and <code>.msixbundle</code> file types will be added to the BlockedFileTypes list in all OWA Mailbox policies in your organization, including the default policy and any custom policies created in your tenant.</li><li>Users who send or receive <code>.msix</code> or <code>.msixbundle</code> attachments in Outlook on the web or new Outlook for Windows will no longer be able to open or download them.</li></ul><p><b><b>Action required and recommendations</b></b></p><p>No action is required if your organization does not rely on the <code>.msix</code> or <code>.msixbundle</code> file types. If your organization relies on these file types, we recommend that you add them to the AllowedFileTypes property of your users' OwaMailboxPolicy objects prior to rollout.</p><p><b><b>Learn more</b></b></p><ul><li><a href=\"https://support.microsoft.com/outlook/blocked-attachments-in-outlook\" rel=\"noopener noreferrer\" target=\"_blank\">Blocked attachments in Outlook | Microsoft Support</a></li><li><a href=\"https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy#-allowedfiletypes\" rel=\"noopener noreferrer\" target=\"_blank\">Set-OwaMailboxPolicy -AllowedFileTypes | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy#-blockedfiletypes\" rel=\"noopener noreferrer\" target=\"_blank\">Set-OwaMailboxPolicy -BlockedFileTypes | Microsoft Learn</a></li></ul><p><b><b>Compliance considerations</b></b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
+      "ContentType": "html"
+    },
+    "Category": "planForChange",
+    "Details": [
+      {
+        "Name": "Summary",
+        "Value": "Starting January 2027, Outlook on the web and new Outlook for Windows will block .msix and .msixbundle file types by default in OwaMailboxPolicy to enhance security. Organizations using these file types should whitelist them before rollout; no action is needed otherwise."
+      }
+    ],
+    "EndDateTime": "2027-02-01T08:00:00Z",
+    "HasAttachments": false,
+    "Id": "MC1488841",
+    "IsMajorChange": true,
+    "LastModifiedDateTime": "2026-12-07T22:30:37.63Z",
+    "Services": [
+      "Exchange Online"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2026-10-05T22:40:18Z",
+    "Tags": [
+      "Updated message",
+      "Feature update",
+      "User impact",
+      "Admin impact"
+    ],
+    "Title": "Microsoft Outlook: Update to default blocked file types in OwaMailboxPolicy",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": null,
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
+      "Content": "<p>Updated December 7, 2026: We have updated the timeline. Thank you for your patience.</p><p><b><b>What and Why:</b></b></p><p>We're improving the sign-in experience on iOS for users setting up a new iPhone with restored Microsoft Authenticator account names. For work or school accounts, only account names are restored; Authenticator credentials are never restored. Clearer guidance will help users understand how their old phone can help them sign in using their existing Authenticator credentials. This guidance supports sign-in to apps such as Microsoft Teams, Outlook, and third-party apps.</p><p><b><b>Rollout Schedule:</b></b></p><p>General Availability (Worldwide): We will begin rolling out early December 2026 and expect to complete by end of December 2026 (previously early December).</p><p>General Availability (GCC): We will begin rolling out early December 2026 and expect to complete by end of December 2026 (previously early December).</p><p>General Availability (GCC High): We will begin rolling out early December 2026 and expect to complete by end of December 2026 (previously early December).</p><p>General Availability (DoD): We will begin rolling out early December 2026 and expect to complete by end of December 2026 (previously early December).</p><p><b><b>Impact on Your Organization:</b></b></p><p>When signing in to apps such as Microsoft Teams, Outlook, or third-party apps on their new iPhone, users may see a new \"Do you have your old phone?\" screen. In apps such as Teams, users begin by selecting an account from the account list. If only the account name has been restored in Authenticator and sign-in setup is incomplete, the new screen explains how Authenticator on their old phone can help them sign in on the new device, with Yes and No options.</p><ul><li>For users with a passkey on their old phone, additional guidance explains how to use it: choose the option to scan a QR code on the next screen, then scan the code with the old phone to continue signing in. The guidance also notes that users without a passkey will be able to try another way.</li><li>This update applies to users signing in to apps such as Outlook/Teams or 3rd party apps and using Microsoft Authenticator credentials on iOS to sign in.</li></ul><p>&lt;&lt;IMAGE1&gt;&gt;</p><p><b><b>Action Required/Recommendations:</b></b></p><p>Consider updating your help-desk guidance and user communications to explain the new old-phone prompt. Encourage users moving to a new phone to keep their old phone available until they have completed setup and verified sign-in on the new device. Users who cannot complete sign-in should contact your organization's support team for help with available recovery options.</p><p><b><b>Compliance considerations:</b></b></p><p>No compliance considerations identified, review as appropriate for your organization.</p>",
+      "ContentType": "html"
+    },
+    "Category": "planForChange",
+    "Details": [
+      {
+        "Name": "Summary",
+        "Value": "Starting December 2026, iOS sign-in with Microsoft Authenticator will show a new \"Do you have your old phone?\" prompt to guide users restoring account names but not credentials. Users should keep their old phone during setup. Update help-desk guidance accordingly; no compliance issues noted."
+      }
+    ],
+    "EndDateTime": "2027-02-01T08:00:00Z",
+    "HasAttachments": false,
+    "Id": "MC1574656",
+    "IsMajorChange": false,
+    "LastModifiedDateTime": "2026-12-07T22:23:17.983Z",
+    "Services": [
+      "Microsoft Entra"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2026-12-01T01:03:58Z",
+    "Tags": [
+      "Updated message",
+      "New feature",
+      "User impact"
+    ],
+    "Title": "Sign in Improvements for Entra accounts using Authenticator App",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": null,
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
+      "Content": "<p>Updated December 7, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b><b>What and Why:</b></b></p><p>Microsoft is introducing a redesigned My Tasks experience in Planner to help users more easily identify, prioritize, and manage their work. The updated experience provides clearer navigation, improved task organization, and streamlined task creation workflows, enabling users to create and manage tasks more efficiently without leaving their current context. This supports improved personal productivity by helping users focus on the work that requires their attention and reducing friction in everyday task management.</p><p><b><b>Rollout Schedule:</b></b></p><ul><li>General Availability (Worldwide): Rollout will occur from late December 2026 (previously early December) through mid-January 2027 (previously late December 2026).</li></ul><p><b><b>Impact on Your Organization:</b></b></p><p><b>Who is affected:</b></p><ul><li>All users who access Microsoft Planner and use the My Tasks experience.</li></ul><p><b>Platforms/Services:</b></p><ul><li>Microsoft Planner</li><li>Planner on the web</li><li>Planner task management experiences</li></ul><p><b>What will happen:</b></p><ul><li>Users will see an updated My Tasks interface in Planner.</li><li>Navigation within My Tasks will be simplified and easier to understand.</li><li>Task organization and prioritization experiences will be updated.</li><li>Users will be able to create tasks through streamlined workflows without leaving their current context.</li><li>Existing tasks and task data will remain available.</li><li>No migration or user data movement is required.</li><li>The feature will be enabled automatically as part of the service rollout.</li><li>No changes to existing admin policies or configurations are required.</li></ul><p><b><b>Action Required/Recommendations:</b></b></p><p>No action is required.</p><p>You may want to:</p><ul><li>Inform helpdesk and support teams of the upcoming user interface changes.</li><li>Communicate the updated Planner experience to end users who regularly use My Tasks.</li><li>Review any internal training materials or screenshots that reference the current experience and update them as needed.</li><li>Monitor user feedback during rollout and adoption.</li></ul><p><b><b>Compliance considerations:</b></b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
+      "ContentType": "html"
+    },
+    "Category": "planForChange",
+    "Details": [
+      {
+        "Name": "RoadmapIds",
+        "Value": "561204"
+      },
+      {
+        "Name": "Summary",
+        "Value": "Microsoft Planner's My Tasks experience will be redesigned for clearer navigation, better task organization, and streamlined task creation. The update rolls out worldwide from late December 2026 to mid-January 2027, requires no user action, and preserves existing tasks and settings."
+      },
+      {
+        "Name": "Platforms",
+        "Value": "Web"
+      }
+    ],
+    "EndDateTime": "2027-03-01T08:00:00Z",
+    "HasAttachments": false,
+    "Id": "MC1488844",
+    "IsMajorChange": false,
+    "LastModifiedDateTime": "2026-12-07T22:15:55.017Z",
+    "Services": [
+      "Planner"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2026-10-05T22:42:16Z",
+    "Tags": [
+      "Updated message",
+      "Feature update",
+      "User impact"
+    ],
+    "Title": "Updated My Task experience in Planner",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": null,
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
+      "Content": "<p>Updated December 7, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b><b>What and Why:</b></b></p><p>Microsoft is updating how private tasks are stored in Microsoft Planner. Beginning in December 2026, private tasks created in Planner and Planner-powered experiences will be stored in a user's own private Planner plan instead of the Microsoft To Do task store.</p><p>This enables richer Planner capabilities, such as labels and task history, while maintaining the same private experience. Private tasks remain visible only to the task owner and cannot be shared or assigned to others. This change aligns private task management with the Planner platform while preserving enterprise compliance and security protections.</p><p><b><b>Rollout Schedule:</b></b></p><ul><li>General Availability (Worldwide): Rollout begins in late December 2026 (previously early December).</li><li>Expected completion: Mid-January 2027 (previously late December 2026).</li></ul><p><b><b>Impact on Your Organization:</b></b></p><p><b>Who is affected:</b></p><ul><li>Users who create and manage private tasks in Planner and Planner-powered experiences.</li></ul><p><b>Platforms/Services:</b></p><ul><li>Microsoft Planner</li><li>Planner on the web</li><li>Planner-powered experiences</li><li>Microsoft To Do</li></ul><p><b>What will happen:</b></p><ul><li>New private tasks will be stored in a private Planner plan.</li><li>Users will continue to see existing private tasks in Planner My Tasks.</li><li>Private tasks remain private to the task owner.</li><li>Private tasks cannot be shared or assigned to others.</li><li>Additional Planner task capabilities, such as labels, will become available.</li><li>New private tasks created in Planner will no longer appear in Microsoft To Do.</li><li>Existing compliance and security protections continue to apply.</li><li>The feature is enabled automatically.</li><li>No administrator action is required for deployment.</li></ul><p><b><b>Action Required/Recommendations:</b></b></p><p>No action is required.</p><p>You may want to:</p><ul><li>Inform support and help desk teams of the change.</li><li>Review any internal documentation that references Planner private tasks appearing in Microsoft To Do.</li><li>Review the Microsoft Planner service description and admin documentation.</li><li>Communicate the updated experience to affected users.</li></ul><p><b><b>Compliance considerations:</b></b></p><table style=\"border: 1px solid #000;\"><tbody><tr><td data-row=\"row-mufyj1ig-1\">Does the change store new customer data, if so, where, and is the data cached or permanently stored?</td><td data-row=\"row-mufyj1ig-1\">Yes. New private tasks will be stored in a user's private Planner plan instead of the Microsoft To Do task store.</td></tr><tr><td data-row=\"row-mufyj1ig-2\">Does the change alter how existing customer data is processed, stored, or accessed?</td><td data-row=\"row-mufyj1ig-2\">Yes. Private task storage changes from Microsoft To Do to Planner for new private tasks. Existing private tasks remain visible in Planner My Tasks.</td></tr><tr><td data-row=\"row-mufyj1ig-3\">Does the change modify retention policies, holds, or deletion workflows?</td><td data-row=\"row-mufyj1ig-3\">Yes. Organizations should validate any retention, discovery, reporting, or governance processes that depend on Microsoft To Do storage.</td></tr><tr><td data-row=\"row-mufyj1ig-4\">Does the change alter how admins can monitor, report on, or demonstrate compliance activities?</td><td data-row=\"row-mufyj1ig-4\">Yes. Admins may need to account for the storage change from To Do to Planner in reporting or governance processes.</td></tr><tr><td data-row=\"row-mufyj1ig-5\">Does the change provide end users any new way of interacting with generative AI?</td><td data-row=\"row-mufyj1ig-5\">No. This is a Planner task storage and experience update, not a generative AI capability.</td></tr></tbody></table>",
+      "ContentType": "html"
+    },
+    "Category": "planForChange",
+    "Details": [
+      {
+        "Name": "RoadmapIds",
+        "Value": "569426"
+      },
+      {
+        "Name": "Summary",
+        "Value": "Starting late December 2026, private tasks in Microsoft Planner will be stored in users' private Planner plans instead of Microsoft To Do, enabling richer Planner features while keeping tasks private. Existing tasks remain visible, no admin action is needed, and compliance processes may require review."
+      },
+      {
+        "Name": "Platforms",
+        "Value": "Web"
+      }
+    ],
+    "EndDateTime": "2027-03-01T08:00:00Z",
+    "HasAttachments": false,
+    "Id": "MC1488845",
+    "IsMajorChange": false,
+    "LastModifiedDateTime": "2026-12-07T22:13:01.43Z",
+    "Services": [
+      "Planner"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2026-10-05T22:42:44Z",
+    "Tags": [
+      "Updated message",
+      "New feature",
+      "User impact"
+    ],
+    "Title": "Private tasks now stored in your private plan in Planner",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": null,
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
       "Content": "<p>Updated December 7, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b><b>What and why</b></b></p><p>We are introducing a self-service onboarding experience for new applications submitted to the Microsoft Entra App Gallery. This experience helps independent software vendors (ISVs) validate supported single sign-on (SSO) and user provisioning integrations before submission, identify and resolve common configuration issues earlier in the process, and track submission status through a guided workflow in the<i> Microsoft Entra admin center</i>. By enabling publishers to validate integrations and manage submissions directly, this experience streamlines the publishing process.</p><p><b><b>Rollout schedule</b></b></p><ul><li><b>Public Preview: </b>Available now</li><li><b>General Availability (Worldwide):</b> Beginning in <b>February 2027</b> (previously mid-November 2026) and expected to complete by end of February 2027 (previously late December 2026)</li></ul><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>Independent software vendors (ISVs) and developers submitting new applications to the Microsoft Entra App Gallery</li><li>Administrators responsible for publishing applications to the Microsoft Entra App Gallery</li></ul><p><i>Platforms and services</i></p><ul><li>Microsoft Entra admin center</li><li>Microsoft Entra App Gallery</li></ul><p><i>What will happen</i></p><ul><li>Publishers can validate supported OpenID Connect (OIDC), SAML, and user provisioning integrations before application submission.</li><li>Publishers can create and manage App Gallery submissions through a guided workflow in the <i>Microsoft Entra admin center</i>.</li><li>Validation results can be associated with application submissions.</li><li>Publishers can provide required application information and supporting documentation during onboarding.</li><li>Applications can be submitted directly to Microsoft for review.</li><li>Publishers can track submission status and respond to reviewer feedback.</li><li>Public Preview currently supports new Microsoft Entra App Gallery application submissions only.</li><li>Existing applications already published in the Microsoft Entra App Gallery will continue to use the current update and removal process.</li><li>No impact is expected for organizations that do not publish applications to the Microsoft Entra App Gallery.</li><li>This experience does not change how users access applications.</li></ul><p><b><b>Action Required and recommendations</b></b></p><p>No action is required.</p><p>Organizations that publish applications to the Microsoft Entra App Gallery should review the new onboarding experience and prepare application publishing teams for the updated submission workflow.</p><p><b>Learn more</b></p><p>Microsoft Entra Blog: <a href=\"https://techcommunity.microsoft.com/blog/microsoft-entra-blog/public-preview-of-self-service-onboarding-for-new-microsoft-entra-app-gallery-ap/4557199\" rel=\"noopener noreferrer\" target=\"_blank\">Public preview of self-service onboarding for new Microsoft Entra App Gallery applications</a></p><p>Microsoft Learn documentation for validating and publishing applications to the Microsoft Entra App Gallery:</p><ul><li><a href=\"https://learn.microsoft.com/entra/identity/enterprise-apps/v2-howto-app-gallery-listing\" rel=\"noopener noreferrer\" target=\"_blank\">Prerequisites to validate and publish your app - Microsoft Entra ID | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/entra/identity/enterprise-apps/app-gallery-sso-requirements\" rel=\"noopener noreferrer\" target=\"_blank\">SSO requirements for Microsoft Entra App Gallery - Microsoft Entra ID | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/entra/identity/enterprise-apps/app-gallery-user-provisioning-requirements\" rel=\"noopener noreferrer\" target=\"_blank\">User provisioning requirements for Microsoft Entra App Gallery - Microsoft Entra ID | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/entra/identity/enterprise-apps/publish-app-gallery\" rel=\"noopener noreferrer\" target=\"_blank\">Publish your app to Microsoft Entra App Gallery - Microsoft Entra ID | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/entra/identity/enterprise-apps/update-or-remove-app-gallery\" rel=\"noopener noreferrer\" target=\"_blank\">Update or remove your app from the Microsoft Entra App Gallery - Microsoft Entra ID | Microsoft Learn</a></li></ul><p><b><b>Compliance considerations</b></b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
       "ContentType": "html"
     },
@@ -55,7 +350,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738464Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738466Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738466Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738468Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738469Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159096Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159098Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.21591Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159101Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159103Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -297,7 +592,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1442614\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.073964Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1442614\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739641Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1442614\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160777Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1442614\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160779Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -800,7 +1095,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1577158\",\"Platform\":\"Android\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-07T21:07:10.074014Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1577158\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740141Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1577158\",\"Platform\":\"Android\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161514Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1577158\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161515Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
       },
       {
         "Name": "Summary",
@@ -1586,7 +1881,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739405Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739407Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739407Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739408Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160422Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160423Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160425Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160426Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -1638,7 +1933,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739788Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.073979Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.073979Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739792Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160995Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160996Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160998Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160999Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -1689,7 +1984,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1523090\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738859Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1523090\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.073886Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1523090\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159682Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1523090\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159684Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -1762,44 +2057,6 @@
       "Admin impact"
     ],
     "Title": "Microsoft Purview | Data Lifecycle Management - Support version trimming for retained data in OneDrive and SharePoint",
-    "ViewPoint": {
-      "IsArchived": null,
-      "IsFavorited": null,
-      "IsRead": null
-    },
-    "Source": "messageCenter",
-    "AdditionalProperties": {}
-  },
-  {
-    "ActionRequiredByDateTime": null,
-    "Attachments": null,
-    "AttachmentsArchive": null,
-    "Body": {
-      "Content": "<p><b><b>What and Why:</b></b></p><p>We're improving the sign-in experience on iOS for users setting up a new iPhone with restored Microsoft Authenticator account names. For work or school accounts, only account names are restored; Authenticator credentials are never restored. Clearer guidance will help users understand how their old phone can help them sign in using their existing Authenticator credentials. This guidance supports sign-in to apps such as Microsoft Teams, Outlook, and third-party apps.</p><p><b><b>Rollout Schedule:</b></b></p><p>General Availability (Worldwide): We will begin rolling out early December 2026 and expect to complete by early December 2026.</p><p>General Availability (GCC): We will begin rolling out early December 2026 and expect to complete by early December 2026.</p><p>General Availability (GCC High): We will begin rolling out early December 2026 and expect to complete by early December 2026.</p><p>General Availability (DoD): We will begin rolling out early December 2026 and expect to complete by early December 2026.</p><p><b><b>Impact on Your Organization:</b></b></p><p>When signing in to apps such as Microsoft Teams, Outlook, or third-party apps on their new iPhone, users may see a new \"Do you have your old phone?\" screen. In apps such as Teams, users begin by selecting an account from the account list. If only the account name has been restored in Authenticator and sign-in setup is incomplete, the new screen explains how Authenticator on their old phone can help them sign in on the new device, with Yes and No options.</p><ul><li>For users with a passkey on their old phone, additional guidance explains how to use it: choose the option to scan a QR code on the next screen, then scan the code with the old phone to continue signing in. The guidance also notes that users without a passkey will be able to try another way.</li><li>This update applies to users signing in to apps such as Outlook/Teams or 3rd party apps and using Microsoft Authenticator credentials on iOS to sign in.</li></ul><p><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/11/22678-1.png\" width=\"300\"></p><p><b><b>Action Required/Recommendations:</b></b></p><p>Consider updating your help-desk guidance and user communications to explain the new old-phone prompt. Encourage users moving to a new phone to keep their old phone available until they have completed setup and verified sign-in on the new device. Users who cannot complete sign-in should contact your organization's support team for help with available recovery options.</p><p><b><b>Compliance considerations:</b></b></p><p>No compliance considerations identified, review as appropriate for your organization.</p>",
-      "ContentType": "html"
-    },
-    "Category": "planForChange",
-    "Details": [
-      {
-        "Name": "Summary",
-        "Value": "Starting December 2026, iOS sign-in for Entra accounts using Microsoft Authenticator will show a new \"Do you have your old phone?\" prompt to guide users restoring account names. Users should keep their old phone during setup; help-desk updates are recommended. No compliance issues noted."
-      }
-    ],
-    "EndDateTime": "2027-01-21T08:00:00Z",
-    "HasAttachments": false,
-    "Id": "MC1574656",
-    "IsMajorChange": false,
-    "LastModifiedDateTime": "2026-12-01T16:48:06.327Z",
-    "Services": [
-      "Microsoft Entra"
-    ],
-    "Severity": "normal",
-    "StartDateTime": "2026-12-01T01:03:58Z",
-    "Tags": [
-      "New feature",
-      "User impact"
-    ],
-    "Title": "Sign in Improvements for Entra accounts using Authenticator App",
     "ViewPoint": {
       "IsArchived": null,
       "IsFavorited": null,
@@ -2042,7 +2299,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1574658\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740331Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1574658\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740332Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1574658\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740333Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1574658\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161781Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1574658\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161783Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1574658\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161784Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -2225,7 +2482,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740173Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740174Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740177Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740179Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161562Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161564Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161565Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161567Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -2499,7 +2756,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1455014\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739522Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1455014\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739523Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1455014\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160609Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1455014\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160611Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -3829,7 +4086,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1562279\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740428Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562279\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.074043Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562279\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740431Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1562279\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161924Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562279\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161926Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562279\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161927Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -3995,7 +4252,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1559642\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738289Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1559642\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738291Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1559642\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738292Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1559642\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2158832Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1559642\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2158834Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1559642\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2158836Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -5573,7 +5830,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1443517\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740046Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443517\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740047Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443517\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740048Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1443517\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161364Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443517\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161366Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443517\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161367Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -5665,7 +5922,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1530615\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739727Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530615\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739728Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530615\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.073973Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1530615\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160903Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530615\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160905Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530615\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160906Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -5713,7 +5970,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738653Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738654Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738655Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738656Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738657Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738659Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159361Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159382Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159383Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159385Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159386Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159389Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -6067,7 +6324,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1556098\",\"Platform\":\"IOS\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740093Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1556098\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740095Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1556098\",\"Platform\":\"IOS\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161435Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1556098\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161436Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
       },
       {
         "Name": "Summary",
@@ -6573,7 +6830,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1506734\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739685Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1506734\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739686Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1506734\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739687Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1506734\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160825Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1506734\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160827Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1506734\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160828Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -6664,7 +6921,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1552392\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739301Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1552392\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739302Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1552392\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160274Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1552392\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160276Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -6758,7 +7015,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1552390\",\"Platform\":\"IOS\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738954Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1552390\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738955Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1552390\",\"Platform\":\"IOS\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159817Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1552390\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159819Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
       },
       {
         "Name": "Summary",
@@ -7084,46 +7341,6 @@
     "Attachments": null,
     "AttachmentsArchive": null,
     "Body": {
-      "Content": "<p>Updated November 10, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b><b>What and why</b></b></p><p>To enhance security in Outlook on the web and new Outlook for Windows, we are updating the default list of blocked file types in OwaMailboxPolicy. As part of this update, the <code>.msix</code> and <code>.msixbundle</code> file types will be added to the BlockedFileTypes list in the default OWA Mailbox policy and any custom policies created in your tenant. Most organizations are not expected to be affected by this update because these file types are infrequently used. This update is part of our ongoing efforts to strengthen security and help protect organizations from potentially unsafe file attachments.</p><p><b><b>Rollout schedule</b></b></p><ul><li><b>General Availability (Worldwide, GCC, GCC High, DoD):</b> Rollout begins in early December 2026 (previously early November) and is expected to complete by mid-December 2026 (previously mid-November).</li></ul><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>Exchange Online administrators who manage OWA mailbox policies</li><li>Users who send or receive <code>.msix</code> or <code>.msixbundle</code> attachments in Outlook on the web or new Outlook for Windows</li></ul><p><i>Platforms and services</i></p><ul><li>Outlook for the web</li><li>New Outlook for Windows</li><li>Exchange Online</li></ul><p><i>What will happen</i></p><ul><li>The <code>.msix</code> and <code>.msixbundle</code> file types will be added to the BlockedFileTypes list in all OWA Mailbox policies in your organization, including the default policy and any custom policies created in your tenant.</li><li>Users who send or receive <code>.msix</code> or <code>.msixbundle</code> attachments in Outlook on the web or new Outlook for Windows will no longer be able to open or download them.</li></ul><p><b><b>Action required and recommendations</b></b></p><p>No action is required if your organization does not rely on the <code>.msix</code> or <code>.msixbundle</code> file types. If your organization relies on these file types, we recommend that you add them to the AllowedFileTypes property of your users' OwaMailboxPolicy objects prior to rollout.</p><p><b><b>Learn more</b></b></p><ul><li><a href=\"https://support.microsoft.com/outlook/blocked-attachments-in-outlook\" rel=\"noopener noreferrer\" target=\"_blank\">Blocked attachments in Outlook | Microsoft Support</a></li><li><a href=\"https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy#-allowedfiletypes\" rel=\"noopener noreferrer\" target=\"_blank\">Set-OwaMailboxPolicy -AllowedFileTypes | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy#-blockedfiletypes\" rel=\"noopener noreferrer\" target=\"_blank\">Set-OwaMailboxPolicy -BlockedFileTypes | Microsoft Learn</a></li></ul><p><b><b>Compliance considerations</b></b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
-      "ContentType": "html"
-    },
-    "Category": "planForChange",
-    "Details": [
-      {
-        "Name": "Summary",
-        "Value": "Microsoft is updating Outlook on the web and new Outlook for Windows to block .msix and .msixbundle file types by default in OwaMailboxPolicy starting December 2026 to enhance security. Organizations using these file types should allow them in policies before rollout; no action needed otherwise."
-      }
-    ],
-    "EndDateTime": "2027-01-25T08:00:00Z",
-    "HasAttachments": false,
-    "Id": "MC1488841",
-    "IsMajorChange": true,
-    "LastModifiedDateTime": "2026-11-10T22:16:46.377Z",
-    "Services": [
-      "Exchange Online"
-    ],
-    "Severity": "normal",
-    "StartDateTime": "2026-10-05T22:40:18Z",
-    "Tags": [
-      "Updated message",
-      "Feature update",
-      "User impact",
-      "Admin impact"
-    ],
-    "Title": "Microsoft Outlook: Update to default blocked file types in OwaMailboxPolicy",
-    "ViewPoint": {
-      "IsArchived": null,
-      "IsFavorited": null,
-      "IsRead": null
-    },
-    "Source": "messageCenter",
-    "AdditionalProperties": {}
-  },
-  {
-    "ActionRequiredByDateTime": null,
-    "Attachments": null,
-    "AttachmentsArchive": null,
-    "Body": {
       "Content": "<p>Updated November 10, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b><b>What and Why:</b></b></p><p><span style=\"color: black;\">Now users have the full power of Office in Microsoft Copilot app, so users can create, edit and collaborate on Word, Excel and PowerPoint files, without leaving the app.</span></p><p><b><b>Rollout Schedule:</b></b></p><p>General Availability (Worldwide):&nbsp;&nbsp;We have begun rolling out and expect to complete by mid-November 2026.&nbsp;</p><ul><li>Deferred release will start early December 2026</li></ul><p><b><b>Impact on Your Organization:</b></b></p><p>Now with the full value of Office in Copilot,&nbsp;&nbsp;Word, Excel, and PowerPoint is brought in directly into the Copilot experience, allowing users to create, review, edit, and collaborate on Office files without leaving their flow of work. This reduces context switching and makes it easier to move from an idea or conversation to a finished, shareable Office artifact.</p><p><b><b>Action Required/Recommendations:</b></b></p><p>No admin action is required. Admins may want to inform users about the new experience and review their existing Microsoft 365 Copilot configuration and policies.</p><p><b><b>Compliance considerations:</b></b></p><table style=\"border: 1px solid #000;\"><tbody><tr><td data-row=\"row-mvtuctrp-5\"><b>Question</b></td><td data-row=\"row-mvtuctrp-5\"><b>Answer</b></td></tr><tr><td data-row=\"row-mvtuctrp-6\">Does the change alter how existing customer data is processed, stored, or accessed?</td><td data-row=\"row-mvtuctrp-6\">Yes. Users can now access and edit Office file content through the Copilot experience, with changes synced back to the regular Office apps.</td></tr><tr><td data-row=\"row-mvtuctrp-7\">Does the change introduce or significantly modify AI/ML or agent capabilities that interact with or provide access to customer data?</td><td data-row=\"row-mvtuctrp-7\">Yes. Copilot gains expanded capability to read and edit Office document content as part of this feature.</td></tr><tr><td data-row=\"row-mvtuctrp-8\">Does the change provide end users any new way of interacting with generative AI?</td><td data-row=\"row-mvtuctrp-8\">Yes. Users can create and edit Word, Excel, and PowerPoint content directly within the Copilot app.</td></tr><tr><td data-row=\"row-mvtuctrq-9\">Does the change include an admin control and can it be controlled through Entra ID group membership?</td><td data-row=\"row-mvtuctrq-9\">Yes. This feature is subject to existing Microsoft 365 Copilot configuration and policies, which admins can manage via Entra ID group-based assignment.</td></tr></tbody></table>",
       "ContentType": "html"
     },
@@ -7131,7 +7348,7 @@
     "Details": [
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1530611\",\"Platform\":\"Desktop\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739175Z\",\"LatestRing\":\"DeferredRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530611\",\"Platform\":\"Web\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739176Z\",\"LatestRing\":\"DeferredRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530611\",\"Platform\":\"All\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739177Z\",\"LatestRing\":\"DeferredRelease\",\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1530611\",\"Platform\":\"Desktop\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160122Z\",\"LatestRing\":\"DeferredRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530611\",\"Platform\":\"Web\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160123Z\",\"LatestRing\":\"DeferredRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530611\",\"Platform\":\"All\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160125Z\",\"LatestRing\":\"DeferredRelease\",\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -7227,7 +7444,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1465768\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738772Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1465768\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738773Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1465768\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738774Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1465768\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159545Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1465768\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159547Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1465768\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159549Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -8471,7 +8688,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1540349\",\"Platform\":\"Android\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738827Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1540349\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738828Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1540349\",\"Platform\":\"Android\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159613Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1540349\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159615Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
       },
       {
         "Name": "Summary",
@@ -8882,38 +9099,6 @@
     "Attachments": null,
     "AttachmentsArchive": null,
     "Body": {
-      "Content": "We are announcing the ability to Use bullseye routing with user groups to orchestrate conversations in Dynamics 365 Contact Center. This feature will reach general availability by November 6, 2026.<br><br>\n<b>How does this affect me?</b><br>\nThis feature introduces a tiered assignment strategy that automatically expands the pool of eligible customer service representatives as conversation wait times increase. Admins can configure a bullseye routing playbook, allowing them to associate user groups with a queue and define wait time thresholds for each tier they add to that queue. Once configured, conversation orchestration monitors each conversation's wait time and automatically expands the eligible pool when thresholds are reached.<br><br>\n<b>What action do I need to take? </b><br>\nAdmins can enable bullseye routing under conversation orchestration to start configuring bullseye playbooks. If you’re already using bullseye routing under conversation orchestration, you can continue using your existing configurations without additional action. <br><br>\n<b>Copilot credits are used only when an admin publishes a playbook, which makes the configured orchestration logic active for use. Once published, the playbook can process any number of customer conversations without consuming additional Copilot credits.</b> Saving a playbook as a draft or simply enabling Conversation Orchestration does not consume Copilot credits.<br><br>\nIf you would like more information on this feature, please visit <a href=\"https://aka.ms/22320/use-bulls-eye-routing-user-groups-orchestrate-conversations\" target=\"_blank\">Use bullseye routing with user groups to orchestrate conversations</a>.",
-      "ContentType": "html"
-    },
-    "Category": "stayInformed",
-    "Details": [],
-    "EndDateTime": "2026-12-07T23:06:00Z",
-    "HasAttachments": false,
-    "Id": "MC1538962",
-    "IsMajorChange": false,
-    "LastModifiedDateTime": "2026-11-04T23:10:47.31Z",
-    "Services": [
-      "Dynamics 365 Apps"
-    ],
-    "Severity": "normal",
-    "StartDateTime": "2026-11-04T23:06:00Z",
-    "Tags": [
-      "New feature"
-    ],
-    "Title": "Dynamics 365 Contact Center - Use bullseye routing with user groups to orchestrate conversations",
-    "ViewPoint": {
-      "IsArchived": null,
-      "IsFavorited": null,
-      "IsRead": null
-    },
-    "Source": "messageCenter",
-    "AdditionalProperties": {}
-  },
-  {
-    "ActionRequiredByDateTime": null,
-    "Attachments": null,
-    "AttachmentsArchive": null,
-    "Body": {
       "Content": "<p>Updated November 4, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b><b>What and Why:</b></b></p><p>Microsoft Purview eDiscovery is introducing three read-only diagnostic checks for case access, security filters, and hold-policy distribution. These checks help admins understand and troubleshoot common access, search-scoping, and hold-distribution issues directly in the product.</p><p>This message is associated with Microsoft 365 Roadmap ID 565222</p><p><b><b>Rollout Schedule:</b></b></p><p>Public Preview (Worldwide): We will begin rolling out in early December 2026 (previously late October) and expect to complete by mid-December 2026 (previously mid-November).</p><p>General Availability (Worldwide): We will begin rolling out in late December 2026 (previously early December) and expect to complete by early January 2027 (previously mid-December 2026).</p><p>General Availability (GCC): We will begin rolling out in late December 2026 (previously early December) and expect to complete by mid-January 2027.</p><p>General Availability (GCC High): We will begin rolling out in late December 2026 (previously early December) and expect to complete by early February 2027.</p><p>General Availability (DoD): We will begin rolling out in late December 2026 (previously early December) and expect to complete by late February 2027.</p><p><b><b>Impact on Your Organization:</b></b></p><p><b>Who is affected:</b></p><ul><li>eDiscovery admins.</li></ul><p><b>What will happen:</b></p><ul><li>Admins can use three read-only diagnostics to understand common issues with case access, search scoping, and hold-policy distribution.</li><li>The diagnostics provide guidance without changing your organization's existing configuration.</li></ul><p><b><b>Action Required/Recommendations:</b></b></p><p>No admin action is required at this time. Review your eDiscovery workflows and internal guidance if your organization uses the related Microsoft Purview capabilities.</p><ul><li><a href=\"https://learn.microsoft.com/purview/edisc-settings-access-permissions\" rel=\"noopener noreferrer\" target=\"_blank\">Learn about access and permission settings in eDiscovery cases (role/permission troubleshooting)</a></li><li><a href=\"https://learn.microsoft.com/purview/edisc-search-permission-filtering\" rel=\"noopener noreferrer\" target=\"_blank\">Security-filter diagnostic</a></li><li><a href=\"https://learn.microsoft.com/purview/edisc-hold-manage\" rel=\"noopener noreferrer\" target=\"_blank\">Hold-distribution diagnostic</a></li></ul><p><b><b>Compliance considerations:</b></b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
       "ContentType": "html"
     },
@@ -9178,100 +9363,6 @@
     "Attachments": null,
     "AttachmentsArchive": null,
     "Body": {
-      "Content": "<p>Updated November 3, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b><b>What and Why:</b></b></p><p>Microsoft is updating how private tasks are stored in Microsoft Planner. Beginning in December 2026, private tasks created in Planner and Planner-powered experiences will be stored in a user's own private Planner plan instead of the Microsoft To Do task store.</p><p>This enables richer Planner capabilities, such as labels and task history, while maintaining the same private experience. Private tasks remain visible only to the task owner and cannot be shared or assigned to others. This change aligns private task management with the Planner platform while preserving enterprise compliance and security protections.</p><p><b><b>Rollout Schedule:</b></b></p><ul><li>General Availability (Worldwide): Rollout begins in early December 2026 (previously November).</li><li>Expected completion: late December 2026 (previously November).</li></ul><p><b><b>Impact on Your Organization:</b></b></p><p><b>Who is affected:</b></p><ul><li>Users who create and manage private tasks in Planner and Planner-powered experiences.</li></ul><p><b>Platforms/Services:</b></p><ul><li>Microsoft Planner</li><li>Planner on the web</li><li>Planner-powered experiences</li><li>Microsoft To Do</li></ul><p><b>What will happen:</b></p><ul><li>New private tasks will be stored in a private Planner plan.</li><li>Users will continue to see existing private tasks in Planner My Tasks.</li><li>Private tasks remain private to the task owner.</li><li>Private tasks cannot be shared or assigned to others.</li><li>Additional Planner task capabilities, such as labels, will become available.</li><li>New private tasks created in Planner will no longer appear in Microsoft To Do.</li><li>Existing compliance and security protections continue to apply.</li><li>The feature is enabled automatically.</li><li>No administrator action is required for deployment.</li></ul><p><b><b>Action Required/Recommendations:</b></b></p><p>No action is required.</p><p>You may want to:</p><ul><li>Inform support and help desk teams of the change.</li><li>Review any internal documentation that references Planner private tasks appearing in Microsoft To Do.</li><li>Review the Microsoft Planner service description and admin documentation.</li><li>Communicate the updated experience to affected users.</li></ul><p><b><b>Compliance considerations:</b></b></p><table style=\"border: 1px solid #000;\"><tbody><tr><td data-row=\"row-mufyj1ig-1\">Does the change store new customer data, if so, where, and is the data cached or permanently stored?</td><td data-row=\"row-mufyj1ig-1\">Yes. New private tasks will be stored in a user's private Planner plan instead of the Microsoft To Do task store.</td></tr><tr><td data-row=\"row-mufyj1ig-2\">Does the change alter how existing customer data is processed, stored, or accessed?</td><td data-row=\"row-mufyj1ig-2\">Yes. Private task storage changes from Microsoft To Do to Planner for new private tasks. Existing private tasks remain visible in Planner My Tasks.</td></tr><tr><td data-row=\"row-mufyj1ig-3\">Does the change modify retention policies, holds, or deletion workflows?</td><td data-row=\"row-mufyj1ig-3\">Yes. Organizations should validate any retention, discovery, reporting, or governance processes that depend on Microsoft To Do storage.</td></tr><tr><td data-row=\"row-mufyj1ig-4\">Does the change alter how admins can monitor, report on, or demonstrate compliance activities?</td><td data-row=\"row-mufyj1ig-4\">Yes. Admins may need to account for the storage change from To Do to Planner in reporting or governance processes.</td></tr><tr><td data-row=\"row-mufyj1ig-5\">Does the change provide end users any new way of interacting with generative AI?</td><td data-row=\"row-mufyj1ig-5\">No. This is a Planner task storage and experience update, not a generative AI capability.</td></tr></tbody></table>",
-      "ContentType": "html"
-    },
-    "Category": "planForChange",
-    "Details": [
-      {
-        "Name": "RoadmapIds",
-        "Value": "569426"
-      },
-      {
-        "Name": "Summary",
-        "Value": "Starting December 2026, private tasks in Microsoft Planner will be stored in users' private Planner plans instead of Microsoft To Do, enabling richer Planner features while maintaining privacy and compliance. Existing tasks remain visible, no admin action is needed, and organizations should update related documentation and governance processes."
-      },
-      {
-        "Name": "Platforms",
-        "Value": "Web"
-      }
-    ],
-    "EndDateTime": "2027-03-01T08:00:00Z",
-    "HasAttachments": false,
-    "Id": "MC1488845",
-    "IsMajorChange": false,
-    "LastModifiedDateTime": "2026-11-03T21:52:33.12Z",
-    "Services": [
-      "Planner"
-    ],
-    "Severity": "normal",
-    "StartDateTime": "2026-10-05T22:42:44Z",
-    "Tags": [
-      "Updated message",
-      "New feature",
-      "User impact"
-    ],
-    "Title": "Private tasks now stored in your private plan in Planner",
-    "ViewPoint": {
-      "IsArchived": null,
-      "IsFavorited": null,
-      "IsRead": null
-    },
-    "Source": "messageCenter",
-    "AdditionalProperties": {}
-  },
-  {
-    "ActionRequiredByDateTime": null,
-    "Attachments": null,
-    "AttachmentsArchive": null,
-    "Body": {
-      "Content": "<p>Updated November 3, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b><b>What and Why:</b></b></p><p>Microsoft is introducing a redesigned My Tasks experience in Planner to help users more easily identify, prioritize, and manage their work. The updated experience provides clearer navigation, improved task organization, and streamlined task creation workflows, enabling users to create and manage tasks more efficiently without leaving their current context. This supports improved personal productivity by helping users focus on the work that requires their attention and reducing friction in everyday task management.</p><p><b><b>Rollout Schedule:</b></b></p><ul><li>General Availability (Worldwide): Rollout will occur from early through late December 2026 (previously November).</li></ul><p><b><b>Impact on Your Organization:</b></b></p><p><b>Who is affected:</b></p><ul><li>All users who access Microsoft Planner and use the My Tasks experience.</li></ul><p><b>Platforms/Services:</b></p><ul><li>Microsoft Planner</li><li>Planner on the web</li><li>Planner task management experiences</li></ul><p><b>What will happen:</b></p><ul><li>Users will see an updated My Tasks interface in Planner.</li><li>Navigation within My Tasks will be simplified and easier to understand.</li><li>Task organization and prioritization experiences will be updated.</li><li>Users will be able to create tasks through streamlined workflows without leaving their current context.</li><li>Existing tasks and task data will remain available.</li><li>No migration or user data movement is required.</li><li>The feature will be enabled automatically as part of the service rollout.</li><li>No changes to existing admin policies or configurations are required.</li></ul><p><b><b>Action Required/Recommendations:</b></b></p><p>No action is required.</p><p>You may want to:</p><ul><li>Inform helpdesk and support teams of the upcoming user interface changes.</li><li>Communicate the updated Planner experience to end users who regularly use My Tasks.</li><li>Review any internal training materials or screenshots that reference the current experience and update them as needed.</li><li>Monitor user feedback during rollout and adoption.</li></ul><p><b><b>Compliance considerations:</b></b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
-      "ContentType": "html"
-    },
-    "Category": "planForChange",
-    "Details": [
-      {
-        "Name": "RoadmapIds",
-        "Value": "561204"
-      },
-      {
-        "Name": "Summary",
-        "Value": "Microsoft Planner's My Tasks experience will be redesigned for clearer navigation, better task organization, and streamlined task creation. The update rolls out worldwide from early to late December 2026, requires no user action, and maintains existing data and policies. Organizations should inform users and update training materials accordingly."
-      },
-      {
-        "Name": "Platforms",
-        "Value": "Web"
-      }
-    ],
-    "EndDateTime": "2027-03-01T08:00:00Z",
-    "HasAttachments": false,
-    "Id": "MC1488844",
-    "IsMajorChange": false,
-    "LastModifiedDateTime": "2026-11-03T21:49:54.477Z",
-    "Services": [
-      "Planner"
-    ],
-    "Severity": "normal",
-    "StartDateTime": "2026-10-05T22:42:16Z",
-    "Tags": [
-      "Updated message",
-      "Feature update",
-      "User impact"
-    ],
-    "Title": "Updated My Task experience in Planner",
-    "ViewPoint": {
-      "IsArchived": null,
-      "IsFavorited": null,
-      "IsRead": null
-    },
-    "Source": "messageCenter",
-    "AdditionalProperties": {}
-  },
-  {
-    "ActionRequiredByDateTime": null,
-    "Attachments": null,
-    "AttachmentsArchive": null,
-    "Body": {
       "Content": "<p>Updated November 3, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b>What and why:</b></p><p>Microsoft Purview Information Protection is enhancing auto-labeling policy management to help administrators deploy, validate, and monitor labeling policies across larger data estates. These updates increase policy scale limits, improve SharePoint targeting capabilities, and provide enhanced reporting and auditing insights to help organizations better understand policy effectiveness and processing activity.</p><p><b>Rollout schedule:</b></p><ul><li>Public Preview: Available beginning early September 2026 and expected to complete by mid-September 2026.</li><li>General Availability (Worldwide): Rollout will begin in mid-November 2026 (previously late October) and is expected to complete by mid-November 2026 (previously late October).</li></ul><p><b>Impact on your organization:</b></p><ul><li>Auto-labeling simulation capacity will increase from 4 million items to 20 million items.</li><li>Administrators will be able to select up to 1,000 individual SharePoint sites when configuring policies.</li><li>Adaptive scopes will support up to 50,000 SharePoint sites per policy.</li><li>Audit and reporting experiences will provide additional visibility, including summaries of the Sensitive Information Types (SITs) detected when labels are applied.</li><li>SharePoint sites can be filtered using the SiteTemplate property during policy configuration.</li><li>A new 30-day processing chart will display the number of files processed each day, helping administrators monitor policy throughput and activity over time.</li></ul><p>These enhancements are on by default and will be available automatically as the rollout reaches your organization. Existing auto-labeling policies will continue to function without modification.</p><p>There is no expected impact to end users.</p><p><b>Action required / Recommendations:</b></p><p>No action is required.</p><ul><li>Review existing auto-labeling policies that were previously constrained by simulation or scope limits.</li><li>Evaluate whether additional SharePoint sites can now be included in current policy configurations.</li><li>Update reporting and operational processes to leverage the new Sensitive Information Type reporting details and processing throughput metrics.</li><li>Review Microsoft documentation for auto-labeling policies and adaptive scopes.</li></ul><p><u style=\"color: rgb(70, 120, 134);\"><a href=\"https://purview.microsoft.com/informationprotection/autolabeling\" rel=\"noopener noreferrer\" target=\"_blank\">Purview Auto-labeling link</a></u></p><p><b>Compliance considerations:</b></p><table style=\"border: 1px solid #000;\"><tbody><tr><td data-row=\"2\">Does the change alter how existing customer data is processed, stored, or accessed?</td><td data-row=\"2\">Auto-labeling policies will continue to process customer content, but the scale of policy evaluation and simulation increases substantially. The change expands processing capacity rather than changing labeling behavior.</td></tr><tr><td data-row=\"3\">Does the change modify Information Protection labels or Sensitive Information Types?</td><td data-row=\"3\">Reporting will include additional visibility into the Sensitive Information Types detected when labels are applied. No changes are made to label functionality or SIT definitions.</td></tr><tr><td data-row=\"4\">Does the change modify Audit logging capabilities?</td><td data-row=\"4\">Additional auditing and reporting insights will be available, including detected SIT summaries and enhanced policy processing visibility.</td></tr><tr><td data-row=\"5\">Does the change alter how admins can monitor, report on, or demonstrate compliance activities?</td><td data-row=\"5\">New reporting capabilities include SIT detection summaries and a 30-day processing chart showing files processed per day, improving administrative visibility into policy effectiveness and throughput.</td></tr><tr><td data-row=\"6\">Does the change include an admin control?</td><td data-row=\"6\">Administrators can utilize expanded SharePoint site selection limits, adaptive scope limits, and SiteTemplate filtering during policy configuration.</td></tr></tbody></table>",
       "ContentType": "html"
     },
@@ -9331,7 +9422,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738988Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.073899Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738992Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738993Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738994Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738999Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159866Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159868Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.215987Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159871Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159872Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159876Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -9383,7 +9474,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1467357\",\"Platform\":\"IOS\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739999Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1467357\",\"Platform\":\"All\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740001Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1467357\",\"Platform\":\"IOS\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161301Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1467357\",\"Platform\":\"All\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161302Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -9483,7 +9574,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1447682\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738357Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1447682\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738358Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1447682\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738362Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1447682\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.215892Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1447682\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2158922Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1447682\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2158943Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -9535,7 +9626,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740247Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740248Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740249Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740254Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740256Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161663Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161665Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161666Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161667Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161669Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -9587,7 +9678,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1466307\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738589Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1466307\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.073859Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1466307\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738591Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1466307\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159293Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1466307\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159295Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1466307\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159296Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -9639,7 +9730,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1317836\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.073991Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1317836\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739911Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1317836\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739912Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1317836\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161171Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1317836\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161172Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1317836\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161173Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -9691,7 +9782,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1330891\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739244Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1330891\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739246Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1330891\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739247Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1330891\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160204Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1330891\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160206Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1330891\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160207Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -9743,7 +9834,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1323270\",\"Platform\":\"Desktop\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738888Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1323270\",\"Platform\":\"Mac\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738889Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1323270\",\"Platform\":\"All\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-07T21:07:10.073889Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1323270\",\"Platform\":\"Desktop\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159729Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1323270\",\"Platform\":\"Mac\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-08T00:20:33.215973Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1323270\",\"Platform\":\"All\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159732Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -10253,7 +10344,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1536056\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739861Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1536056\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739862Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1536056\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739863Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1536056\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161076Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1536056\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161078Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1536056\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.216108Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -11141,7 +11232,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1530613\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739465Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530613\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739467Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530613\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739467Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1530613\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160529Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530613\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160531Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530613\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160532Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -12182,7 +12273,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1523087\",\"Platform\":\"IOS\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738551Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1523087\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738552Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1523087\",\"Platform\":\"IOS\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T00:20:33.215921Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1523087\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159212Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
       },
       {
         "Name": "Summary",
@@ -12232,7 +12323,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1523086\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738433Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1523086\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738434Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1523086\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2159027Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1523086\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.215903Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -13766,7 +13857,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1419798\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740372Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1419798\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740373Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1419798\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0740374Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1419798\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161844Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1419798\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161846Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1419798\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2161847Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -15187,7 +15278,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1404321\",\"Platform\":\"IOS\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0738027Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1404321\",\"Platform\":\"All\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-07T21:07:10.073803Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1404321\",\"Platform\":\"IOS\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2158408Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1404321\",\"Platform\":\"All\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2158413Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -18234,7 +18325,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739552Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739553Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739571Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739572Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739573Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160658Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.216066Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160661Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160662Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160663Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -19184,7 +19275,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.073912Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739121Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739122Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739123Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160022Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160024Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160025Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160026Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -19491,7 +19582,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739333Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739334Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739335Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-07T21:07:10.0739336Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160338Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.216034Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160341Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T00:20:33.2160342Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
