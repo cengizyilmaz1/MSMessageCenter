@@ -4,6 +4,260 @@
     "Attachments": null,
     "AttachmentsArchive": null,
     "Body": {
+      "Content": "<p>Updated December 8, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b><b>What and why</b></b></p><p>We're updating the default message layout for new Microsoft Teams channels created through the Microsoft Graph v1.0 Create channel API (<code>POST /v1.0/teams/{team-id}/channels</code>). When a channel creation request doesn't specify the <code>layoutType</code> property, the new channel will use the Threads layout instead of the Posts layout.</p><p>This change applies only to newly created channels. Existing channels won't change.</p><p><b><b>Rollout schedule</b></b></p><ul><li><b>General Availability (Worldwide, GCC, GCC High, DoD):</b> Beginning in <b>late November 2026</b> and expected to complete by <b>late December 2026</b> (previously late November)</li></ul><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>Organizations with applications, scripts, or automated provisioning workflows that create Microsoft Teams channels through Microsoft Graph without specifying the <code>layoutType</code> property</li></ul><p><i>Platforms and services</i></p><ul><li>Microsoft Teams and Microsoft Graph v1.0 Create channel API</li></ul><p><b>What will happen</b></p><ul><li>If <code>layoutType</code> is omitted, new channels will use the Threads layout instead of the Posts layout.</li><li>If <code>\"layoutType\": \"post\"</code> is specified, new channels will use the Posts layout.</li><li>If <code>\"layoutType\": \"chat\"</code> is specified, new channels will use the Threads layout.</li><li>The API value for the Threads layout is <code>\"chat\"</code>, not <code>\"threads\"</code>.</li><li>Existing channels won't change.</li><li>Channel creation requests that explicitly specify a supported layout aren't affected.</li></ul><p><b><b>Action required and recommendations</b></b></p><ul><li>Notify developers and owners of applications or automation that create Teams channels through Microsoft Graph.</li><li>If your organization requires new channels to continue using the Posts layout, update channel creation requests to explicitly include <code>\"layoutType\": \"post\"</code> before rollout begins.</li><li>For third-party solutions, contact the provider to confirm how the solution specifies the channel layout.</li><li>If Threads is your desired layout, no request changes are required to adopt the new default.</li><li>Review and test dependent workflows for compatibility with Threads.</li></ul><p><b>Learn more</b></p><ul><li><a href=\"https://learn.microsoft.com/graph/api/channel-post?view=graph-rest-1.0&amp;tabs=http#example-3-create-a-channel-with-chat-layout-type\" rel=\"noopener noreferrer\" target=\"_blank\">Create channel - Microsoft Graph v1.0 | Microsoft Learn</a></li></ul><p><b><b>Compliance considerations</b></b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
+      "ContentType": "html"
+    },
+    "Category": "planForChange",
+    "Details": [
+      {
+        "Name": "Summary",
+        "Value": "Starting late November to December 2026, new Microsoft Teams channels created via Microsoft Graph without a specified layoutType will default to the Threads layout (\"chat\"). Existing channels remain unchanged. To keep the Posts layout, specify \"layoutType\": \"post\" in channel creation requests. Notify developers accordingly."
+      }
+    ],
+    "EndDateTime": "2027-01-25T08:00:00Z",
+    "HasAttachments": false,
+    "Id": "MC1530957",
+    "IsMajorChange": false,
+    "LastModifiedDateTime": "2026-12-09T00:13:15.92Z",
+    "Services": [
+      "Microsoft Teams"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2026-10-29T23:11:52Z",
+    "Tags": [
+      "Updated message",
+      "User impact",
+      "Admin impact"
+    ],
+    "Title": "Microsoft Teams: Threads will become the default layout for new channels created with Microsoft Graph",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": "2026-12-09T08:00:00Z",
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
+      "Content": "<p>Updated December 8, 2026: We've updated this post to reflect availability of supported Claude models hosted in the EU and to add a new choice for where Claude models are hosted.&nbsp;</p><p>Beginning December 9, 2026, supported Claude models in Copilot are hosted in the EU, with processing within the EU Data Boundary. At launch, the supported models are Claude Opus 5.5 and Claude Sonnet 5.5. More models will be added as they become available and listed in <a href=\"https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor\" rel=\"noopener noreferrer\" target=\"_blank\">Claude models from Anthropic in Microsoft Online Services</a>.&nbsp;</p><p>Admins also get a new choice for where Claude models are hosted: <b>Models hosted within the EU</b> or <b>Models hosted within and outside the EU</b>. With <b>Models hosted within the EU</b> selected, processing by Claude models occurs within the EU Data Boundary and users can access only supported models. Setting changes roll out to tenants beginning December 9, 2026:&nbsp;</p><ul><li><b>If you haven't made a selection:</b> Claude models are enabled for all users, with <b>Models hosted within the EU</b> selected.&nbsp;</li><li><b>If you've enabled Claude models:</b> Access stays the same, with <b>Models hosted within and outside the EU</b> selected, so users keep the models they use today. You can select <b>Models hosted within the EU</b> at any time.&nbsp;</li><li><b>If you've allowed Claude models only in Copilot in Microsoft 365 apps:</b> Access moves to All users, with <b>Models hosted within and outside the EU</b> selected.&nbsp;</li><li><b>If you've disabled Claude models:</b> Your selection is respected.&nbsp;</li></ul><p>Admins can change their selection or limit access at any time. For supported models and administrative options, see <a href=\"https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor\" rel=\"noopener noreferrer\" target=\"_blank\">Claude models from Anthropic in Microsoft Online Services</a> on Microsoft Learn. Microsoft Learn and the <a href=\"https://servicetrust.microsoft.com/ViewPage/DocumentPreview?documentId=37bec9fa-5bbd-450f-8178-1418411358ba\" rel=\"noopener noreferrer\" target=\"_blank\">Microsoft Online Services Subprocessors List</a> will be updated by December 9, 2026.</p><p><b><b>What and why:</b></b></p><p>Supported Claude models from Anthropic in Microsoft Copilot are coming into the <a href=\"https://learn.microsoft.com/en-us/privacy/eudb/eu-data-boundary-learn\" rel=\"noopener noreferrer\" target=\"_blank\">EU Data Boundary</a>. Beginning December 9, 2026, eligible organizations in the European Union (EU) and the European Free Trade Association (EFTA) can use <a href=\"https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary\" rel=\"noopener noreferrer\" target=\"_blank\">Claude models in Copilot with processing within the EU Data Boundary</a>.</p><p>Previously, Claude models were disabled by default for tenants in the EU and EFTA. Beginning December 9, 2026, Microsoft will enable Claude models, with <b>Models hosted within the EU</b> selected, with tenants that haven't made a selection for Anthropic under <b>AI providers operating as Microsoft subprocessors</b> in the Microsoft 365 admin center. With Claude models coming into the EU Data Boundary, we’re also simplifying the controls we provide admins by retiring the option to allow Claude models only in <a href=\"https://learn.microsoft.com/en-us/copilot/implement/copilot-anthropic-apps\" rel=\"noopener noreferrer\" target=\"_blank\">Copilot in Microsoft 365 apps</a>. Tenants using this option will move to All users on December 9.&nbsp;</p><p>Other selections you've already made will be respected. If you're already using Claude models, <b>Models hosted within and outside the EU</b> is selected, so users keep the models they use today. For processing within the EU Data Boundary, select <b>Models hosted within the EU</b>. Admins can disable Claude models or limit access at any time.</p><p>Claude models in Copilot are covered by Microsoft's enterprise data protection, and the Microsoft <a href=\"https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all\" rel=\"noopener noreferrer\" target=\"_blank\">Product Terms</a> and <a href=\"https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA\" rel=\"noopener noreferrer\" target=\"_blank\">Data Protection Addendum</a> apply, except as otherwise disclosed in Microsoft Learn documentation.</p><p><b><b>Rollout schedule:</b></b></p><ul><li><b>December 9, 2026:</b> Supported Claude models in Copilot are hosted in the EU, with processing within the EU Data Boundary. The new choice for where Claude models are hosted is rolling out. Microsoft enables Claude models, with Models hosted within the EU selected, for tenants that haven't made a selection, and the option to allow them only in Copilot in Microsoft 365 apps is retired. Admins can disable Claude models or limit access at any time.</li></ul><p><b><b>Impact on your organization:</b></b></p><p><b>Who is affected:</b></p><ul><li>Admins of EU Data Boundary-eligible tenants in the EU and EFTA who manage access to AI models in Microsoft Copilot.</li><li>Users in these tenants who will have access to Claude models across Microsoft Copilot experiences and in Microsoft Copilot Studio.</li></ul><p><b>What will happen:</b></p><ul><li><b>If you haven't made a selection:</b> Claude models will be enabled for all users beginning December 9, 2026 with <b>Models hosted within the EU</b> selected.</li><li><b>If you've already enabled Claude models:</b> Your user and group assignments don't change, and <b>Models hosted within and outside the EU</b> is selected. For processing within the EU Data Boundary, select <b>Models hosted within the EU</b>.</li><li><b>If you've allowed Claude models only in Copilot in Microsoft 365 apps:</b> Beginning December 9, 2026, this option will be retired and your selection will move to <b>All users, Models hosted within and outside the EU</b> selected. To disable Claude models or limit access instead, select <b>No users</b> or <b>Specific users and groups</b>.</li><li><b>If you've disabled Claude models:</b> Your selection will be respected.</li><li><b>With Models hosted within and outside the EU</b> selected, users can also access Claude models that aren’t yet hosted in the EU, and processing by Claude models isn’t covered by the EU Data Boundary processing commitment.</li><li>If your organization allows flex routing, inferencing may occur outside the EU Data Boundary during periods of peak demand, including when <b>Models hosted within the EU</b> is selected. Admins can change the flex routing setting at any time in the Microsoft 365 admin center or, for Microsoft Copilot Studio, the Power Platform admin center.</li><li><a href=\"https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-subprocessor#opt-in-to-allow-use-of-anthropic-models-with-data-retention\" rel=\"noopener noreferrer\" target=\"_blank\">Anthropic models with Data Retention</a> are governed by a separate setting and aren’t part of this change.</li></ul><p><b><b>Action required / Recommendations:</b></b></p><ul><li><b>No action is required</b> if you haven't made a selection and want Claude models enabled for all users beginning December 9, 2026.</li><li><b>To choose where Claude models are hosted, opt out, or limit access:</b> Go to the Microsoft 365 admin center &gt; <b>Copilot</b> &gt; <b>Settings</b> &gt; <b>View all</b> &gt; <b>AI providers operating as Microsoft subprocessors</b> &gt; <b>Anthropic</b>. Select <b>Models hosted within the EU</b> or <b>Models hosted within and outside the EU</b>. Select <b>No users</b> to opt out, or <b>Specific users and groups</b> to limit access to the people you choose. Then select <b>Save</b>.</li><li>You need the AI Administrator or Global Administrator role to change this setting.</li><li>Let your helpdesk and compliance teams know about this change.</li></ul><p><b><b>Compliance considerations:</b></b></p><table style=\"border: 1px solid #000;\"><tbody><tr><td data-row=\"2\">Admin controls</td><td data-row=\"2\">Tenants that haven't made an Anthropic selection move to <b>All users</b>, with <b>Models hosted within the EU</b> selected. Tenants that allow Claude models only in Copilot in Microsoft 365 apps move to <b>All users</b>, with <b>Models hosted within and outside the EU</b> selected, and that option is retired. Other selections (<b>All users</b>, <b>No users</b>, or <b>Specific users and groups</b>) are respected. Tenants already using Claude models have <b>Models hosted within and outside the EU</b> selected.&nbsp;</td></tr><tr><td data-row=\"3\">Data processing</td><td data-row=\"3\">Anthropic continues to operate as a Microsoft subprocessor. For eligible tenants with <b>Models hosted within the EU</b> selected, supported Claude models are hosted in the EU, with processing within the EU data boundary.</td></tr><tr><td data-row=\"4\">AI/ML capabilities</td><td data-row=\"4\">Claude models become available across Copilot experiences for users in tenants that haven't made a selection or that allow them only in Copilot in Microsoft 365 apps. With <b>Models hosted within the EU</b> selected, users can access only supported models.</td></tr></tbody></table><p><b><b>Learn more:</b></b></p><ul><li><a href=\"https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary\" rel=\"noopener noreferrer\" target=\"_blank\">Bringing Claude models in Microsoft Copilot into the EU Data Boundary</a>&nbsp;</li><li><a href=\"https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-subprocessor\" rel=\"noopener noreferrer\" target=\"_blank\">Claude models from Anthropic in Microsoft Online Services</a>&nbsp;</li><li><a href=\"https://learn.microsoft.com/en-us/privacy/eudb/eu-data-boundary-learn\" rel=\"noopener noreferrer\" target=\"_blank\">EU Data Boundary</a>&nbsp;</li><li><a href=\"https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-subprocessor-overview\" rel=\"noopener noreferrer\" target=\"_blank\">Overview of AI subprocessors</a>&nbsp;</li></ul>",
+      "ContentType": "html"
+    },
+    "Category": "planForChange",
+    "Details": [
+      {
+        "Name": "Summary",
+        "Value": "Starting December 9, 2026, supported Claude models in Microsoft Copilot will be hosted and processed within the EU Data Boundary by default for eligible EU and EFTA tenants. Admins can choose between models hosted only in the EU or both inside and outside the EU, or disable access. The option to allow Claude models only in Copilot apps is retired."
+      }
+    ],
+    "EndDateTime": "2027-02-22T08:00:00Z",
+    "HasAttachments": false,
+    "Id": "MC1546438",
+    "IsMajorChange": true,
+    "LastModifiedDateTime": "2026-12-09T00:07:57.98Z",
+    "Services": [
+      "Microsoft 365 Copilot Chat"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2026-11-10T00:38:00Z",
+    "Tags": [
+      "Updated message",
+      "New feature",
+      "User impact",
+      "Admin impact"
+    ],
+    "Title": "Action may be required: Claude models in Copilot are coming into the EU Data Boundary and will be enabled by default",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": null,
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
+      "Content": "<p><b><b>What and Why:</b></b></p><p>We're introducing Write with Copilot, a new inline experience in Microsoft Teams chats and channels. Users can rewrite their messages and adjust tone and length with Copilot directly in the compose box. This new inline experience elevates natural language, so users can tell Copilot how they want to adjust their draft.</p><p><b><b>Rollout Schedule:</b></b></p><p>Public Preview (Worldwide): We will begin rolling out in mid-December and expect to complete by mid-December 2026.</p><p>General Availability (Worldwide): We will begin rolling out in mid-December 2026 and expect to complete by late-December 2026.</p><p><b><b>Impact on Your Organization:</b></b></p><p>Users with a Microsoft 365 Copilot license will see the new inline experience when they select Write with Copilot in the compose box. What happens next depends on how long the message is:</p><ul><li><b>More than 100 characters:</b> Copilot automatically rewrites the message. The new version appears in the compose box, where users can refine it further.</li><li><b>Fewer than 100 characters:</b> Users choose how they want to refine their message, such as making it sound casual or professional.</li></ul><p><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/12/22738-1.png\" width=\"300\"></p><p><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/12/22738-2.png\" width=\"300\"></p><p></p><p><b><b>Action Required/Recommendations:</b></b></p><p>No additional action needed.</p><p><b><b>Compliance considerations:</b></b></p><p>No compliance considerations identified, review as appropriate for your organization.</p>",
+      "ContentType": "html"
+    },
+    "Category": "stayInformed",
+    "Details": [
+      {
+        "Name": "Summary",
+        "Value": "Microsoft Teams introduces \"Write with Copilot,\" an inline feature allowing users to rewrite and adjust message tone and length directly in the compose box. Rolling out worldwide from mid-December to late December 2026 for Microsoft 365 Copilot license holders, no action or compliance concerns required."
+      }
+    ],
+    "EndDateTime": "2027-02-07T08:00:00Z",
+    "HasAttachments": false,
+    "Id": "MC1584671",
+    "IsMajorChange": false,
+    "LastModifiedDateTime": "2026-12-08T23:35:09.72Z",
+    "Services": [
+      "Microsoft Teams"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2026-12-08T23:34:10Z",
+    "Tags": [
+      "New feature",
+      "User impact"
+    ],
+    "Title": "New inline experience to rewrite and adjust your messages with Copilot in Teams",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": null,
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
+      "Content": "<p><b>Introduction</b></p><p>Voice Phishing Detection can help users identify suspected social-engineering attempts by people outside their organization during inbound one-to-one Teams VoIP calls. When an admin enables the feature, AI checks the call transcript for signs that the caller may be trying to trick the recipient into sharing sensitive information. If a suspected attempt is detected, the recipient receives a warning that prompts them to assess whether it's safe to continue the call.</p><p></p><p><b>When this will happen:</b></p><p>General Availability (Worldwide): We will begin rolling out on early February 2027 and expect to complete by mid February 2027.</p><p>Targeted Release (Worldwide): We will begin rolling out on mid December 2026 and expect to complete by late December 2026.</p><p></p><p><b>How this will affect your organization:</b></p><p>This feature can help organizations reduce the risk of sensitive information being disclosed through social engineering during calls with external callers.</p><p><i>Who is affected</i></p><p>Users who receive one-to-one Teams VoIP calls from people outside their organization, when the feature has been enabled by an admin.</p><p><i>What will happen</i></p><ul><li>When a user in your organization receives a one-to-one VoIP call from someone outside your organization, AI evaluates the transcript from the beginning of the call.</li><li>The AI checks the transcript for signs of suspected social-engineering attempts.</li><li>If a suspected attempt is detected, the recipient receives a warning: a visual banner, an audio alert, or both, depending on how the admin has configured the setting.</li><li>The warning is informational only. It does not end or restrict the call. It gives the recipient relevant security information so they can decide whether to continue the conversation or end the call.</li></ul><p></p><p><b>What you need to do to prepare:</b></p><p>This feature is <b>off by default</b>. To enable it, configure the VoicePhishingDetection setting in the Teams admin center.</p><ul><li>You can choose whether recipients are warned with a visual banner, an audio alert, or both.</li><li>If the setting remains off, inbound one-to-one VoIP calls will not be evaluated for suspected social-engineering attempts.</li><li>Audit log note: Between November 9 and November 13, 2026, your audit records may show the VoicePhishingDetection setting changing from BannerAndAudio to None, even if no admin in your organization changed it. Microsoft made this change to prepare for the opt-in experience, and it is expected. No action is needed.</li></ul><p>If you enable this feature, we recommend that you:</p><ul><li>Tell users that they may receive warnings about suspected social-engineering attempts during calls from external callers.</li><li>Help users understand what the warning means and how to respond.</li></ul>",
+      "ContentType": "html"
+    },
+    "Category": "stayInformed",
+    "Details": [
+      {
+        "Name": "RoadmapIds",
+        "Value": "580443"
+      },
+      {
+        "Name": "Summary",
+        "Value": "Microsoft Teams will introduce AI-based Voice Phishing Detection for inbound one-to-one external VoIP calls, alerting users to potential scams via visual or audio warnings. This feature, off by default, helps reduce social-engineering risks and requires admin activation starting December 2026 (targeted release)."
+      },
+      {
+        "Name": "Platforms",
+        "Value": "Android, Desktop, iOS, Mac, Mobile"
+      }
+    ],
+    "EndDateTime": "2027-03-17T07:00:00Z",
+    "HasAttachments": false,
+    "Id": "MC1584670",
+    "IsMajorChange": false,
+    "LastModifiedDateTime": "2026-12-08T23:33:24.72Z",
+    "Services": [
+      "Microsoft Teams"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2026-12-08T23:33:02Z",
+    "Tags": [
+      "New feature",
+      "Admin impact"
+    ],
+    "Title": "Microsoft Teams: AI-based Voice Phishing Detection for external calls can alert you to potential scams",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": null,
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
+      "Content": "<p><b><b>What and why</b></b></p><p>Interpreter Agent for Events brings real-time, AI-powered audio interpretation to Microsoft Teams town halls and webinars, helping global audiences follow events in their preferred language. Organizers can configure supported languages for an event, giving attendees a more natural multilingual experience beyond translated captions.</p><p><b><b>Rollout schedule</b></b></p><ul><li><b>Frontier: </b>Rollout will begin in <b>late February 2027</b> and is expected to complete by <b>late March 2027</b></li><li><b>General Availability (Worldwide):</b> Rollout will begin in <b>late March 2027</b> and is expected to complete by <b>late April 2027</b></li></ul><p><i>Note: These rollout schedules are subject to change. We will update this post with the latest rollout schedules if they change.</i></p><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>Organizations that use Microsoft Teams town halls and webinars and have a Microsoft Copilot license</li></ul><p><i>Platforms and services</i></p><ul><li>Microsoft Teams town halls and webinars</li></ul><p><i>What will happen</i></p><ul><li>Organizers can turn on Interpreter and select up to 10 languages in event options when scheduling or any time before the event starts.</li><li>Languages cannot be added or removed after the event starts.</li><li>Interpreter runs for the entire event, including for attendees who join late or rewind.</li><li>Attendees can turn on Interpreter during an event and select a language. The first time, Interpreter defaults to the user's preferred language in Teams. After that, it remembers the last language selected.</li><li>Each attendee can adjust the balance between original and interpreted audio.</li><li>Turning on Interpreter does not disrupt the event for other attendees.</li><li>In town halls, everyone in the event is notified only when a presenter or someone in the event group turns on Interpreter, or when an attendee using Interpreter is brought on stage.</li><li>In webinars and breakout rooms, everyone is notified whenever a participant turns on Interpreter, as they are in meetings today. If an attendee moves to a breakout room, their Interpreter setting moves with them.</li><li>Supported languages are Chinese (Mandarin), Chinese (Traditional), English, French, German, Italian, Japanese, Korean, Portuguese, and Spanish.</li><li>Voice options are <b><i>Simulate my voice</i></b>, which is the default, and <b><i>Automated voice</i></b>.</li><li>Voice samples and biometric data are never stored. Original audio is analyzed in real time and is not retained.</li><li>Interpretation is simultaneous and may introduce a short delay.</li><li>Events use the existing Interpreter admin controls. There is no new policy.</li><li>Interpreter is on by default. Admins can use PowerShell to control whether people in their organization can use Interpreter and to configure the default voice option.</li></ul><p><b><b>Action required and recommendations</b></b></p><p>Review your organization's Interpreter settings and prepare event organizers and support teams for this change:</p><ul><li>Confirm that Interpreter is configured as intended for your organization. It is enabled by default.</li><li>Review the preferred default voice option for your organization.</li><li>Inform event organizers and production teams that interpretation languages must be selected before an event starts.</li><li>Communicate this change to your helpdesk and support teams.</li><li>Update internal documentation, including event production runbooks, as appropriate.</li></ul><p><b><b>Learn more</b></b></p><ul><li><a href=\"https://learn.microsoft.com/microsoftteams/interpreter-agent-teams\" rel=\"noopener noreferrer\" target=\"_blank\">Manage Interpreter agent for your organization - Microsoft Teams | Microsoft Learn</a></li></ul><p><b><b>Compliance considerations</b></b></p><table style=\"border: 1px solid #000;\"><tbody><tr><td data-row=\"row-107c\">Question</td><td data-row=\"row-107c\">Answer</td></tr><tr><td data-row=\"row-ne1y\">Does the change alter how existing customer data is processed?</td><td data-row=\"row-ne1y\">Yes. Original audio is analyzed in real time and is not retained. Voice samples and biometric data are never stored.</td></tr><tr><td data-row=\"row-mvtz9ym6-1\">Does the change include an admin control?</td><td data-row=\"row-mvtz9ym6-1\">Yes. The existing Interpreter admin controls can control availability and default voice behavior.</td></tr><tr><td data-row=\"row-zm1j\">Does the change allow a user to enable and disable the feature themselves?</td><td data-row=\"row-zm1j\">Yes. Attendees can turn Interpreter on during an event and select their language and audio balance.</td></tr></tbody></table>",
+      "ContentType": "html"
+    },
+    "Category": "planForChange",
+    "Details": [
+      {
+        "Name": "RoadmapIds",
+        "Value": "576711"
+      },
+      {
+        "Name": "FeatureStatusJson",
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1584666\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.872233Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1584666\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722331Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1584666\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722332Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+      },
+      {
+        "Name": "Summary",
+        "Value": "Microsoft Teams introduces Interpreter Agent for Events, providing real-time AI audio interpretation in up to 10 languages for town halls and webinars. Rolling out from February to April 2027, it allows organizers to enable interpretation pre-event, with attendees selecting languages and audio balance during events. Admin controls exist, and no voice data is stored."
+      },
+      {
+        "Name": "Platforms",
+        "Value": "Android, Desktop, iOS, Mac, Web"
+      }
+    ],
+    "EndDateTime": "2027-05-28T07:00:00Z",
+    "HasAttachments": false,
+    "Id": "MC1584666",
+    "IsMajorChange": false,
+    "LastModifiedDateTime": "2026-12-08T23:29:50.93Z",
+    "Services": [
+      "Microsoft Teams"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2026-12-08T23:29:49Z",
+    "Tags": [
+      "New feature",
+      "User impact",
+      "Admin impact"
+    ],
+    "Title": "Microsoft Teams: Interpreter Agent for events",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": null,
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
+      "Content": "<p><b><b>What and why</b></b></p><p>We are extending Microsoft 365 Archive support to Microsoft Teams shared and private channel SharePoint sites. This update helps organizations reduce active storage costs and meet compliance requirements for inactive channel content while keeping it discoverable and protected from unauthorized access.</p><p>With this update:</p><ul><li><b>PowerShell support:</b> SharePoint admins can archive and reactivate shared and private channel sites using the <code>Set-SPOSiteArchiveState</code> cmdlet.</li><li><b>Automatic channel archival:</b> When a Global admin, or an admin with both the Teams admin and SharePoint admin roles, archives or reactivates a channel SharePoint site, Teams automatically archives or reactivates the connected channel.</li></ul><p><b><b>Rollout schedule</b></b></p><ul><li><b>Public Preview (Worldwide):</b> Rollout began in late November 2026 and is expected to complete by mid-December 2026.</li><li><b>General Availability (Worldwide):</b> Rollout will begin in late January 2027 and is expected to complete by mid-February 2027.</li></ul><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>Organizations using Microsoft 365 Archive to manage Microsoft Teams shared and private channel SharePoint sites.</li><li>SharePoint admins who manage site archival and reactivation.</li><li>Global admins and admins with both the Teams admin and SharePoint admin roles who manage channel archival.</li><li>Users who access archived channel sites or their associated channels in Teams.</li></ul><p><i>Platforms and services</i></p><ul><li>Microsoft 365 Archive</li><li>Microsoft Teams</li><li>SharePoint Online</li><li>SharePoint Online Management Shell (PowerShell)</li></ul><p><i>What will happen</i></p><p><b>Archive and reactivate channel sites using PowerShell</b></p><ul><li>SharePoint admins can archive shared and private channel sites using the <code>Set-SPOSiteArchiveState -Identity &lt;Channel's SharePoint site URL&gt; -ArchiveState Archived</code> command.</li><li>To reactivate a channel site, use <code>Set-SPOSiteArchiveState -Identity &lt;Channel's SharePoint site URL&gt; -ArchiveState Active</code>.</li><li>Teams and their associated channel sites are archived individually.</li><li>To archive a team and its channels, archive the channel sites first, followed by the team site.</li><li>To reactivate a team and its channels, reactivate the team site first, followed by the channel sites.</li><li>You can archive a team site that has shared or private channels using PowerShell, but not through the SharePoint admin center.</li><li>Users cannot open archived sites until an admin reactivates them. Reactivation is immediate within seven days of archival. After seven days, reactivation can take up to 24 hours.</li></ul><p><b>Automatic channel archival in Teams</b></p><ul><li>When an administrator with the required roles archives or reactivates a shared or private channel SharePoint site, Teams automatically archives or reactivates the connected channel.</li><li>If an admin with only the SharePoint admin role archives a channel site, Teams does not automatically archive the connected channel.</li><li>When an admin with the required roles reactivates an archived channel site, Teams automatically reactivates the connected channel.</li></ul><p><b>User experience</b></p><ul><li>When users open an archived channel site in a browser or access the channel's Shared tab in Teams, they will see a message indicating that the content is archived.</li></ul><p><b>Billing</b></p><ul><li>Archived storage is billed at Microsoft 365 Archive pay-as-you-go rates.</li><li>Archive storage charges apply only when tenant storage exceeds the licensed storage quota.</li></ul><p><b><b>Action required and recommendations</b></b></p><p>We recommend that you:</p><ul><li>Ensure Microsoft 365 Archive is configured for your tenant with a pay-as-you-go billing subscription.</li><li>Review which administrators have the Global admin role or both the Teams admin and SharePoint admin roles. When these administrators archive channel sites in SharePoint, Teams will automatically archive the connected channels.</li><li>Update your internal documentation to reflect the new archival and reactivation capabilities.</li><li>Inform your helpdesk about the changes to channel archival, reactivation, and the user experience.</li></ul><p><b><b>Learn more</b></b></p><p>We will update this post with new documentation.</p><p><b><b>Compliance considerations</b></b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
+      "ContentType": "html"
+    },
+    "Category": "stayInformed",
+    "Details": [
+      {
+        "Name": "Summary",
+        "Value": "Microsoft 365 Archive now supports archiving Teams shared and private channel SharePoint sites with PowerShell and automatic channel archival. Rollout starts late 2026. Admins with proper roles can archive/reactivate sites and channels, reducing storage costs while keeping content discoverable and protected. Users see archive messages when accessing archived content."
+      }
+    ],
+    "EndDateTime": "2027-03-19T07:00:00Z",
+    "HasAttachments": false,
+    "Id": "MC1584665",
+    "IsMajorChange": false,
+    "LastModifiedDateTime": "2026-12-08T23:29:10.187Z",
+    "Services": [
+      "Microsoft 365 suite",
+      "SharePoint Online"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2026-12-08T23:29:07Z",
+    "Tags": [
+      "Feature update",
+      "User impact",
+      "Admin impact"
+    ],
+    "Title": "Microsoft 365 Archive: Archive Teams shared and private channel sites with automatic channel archival",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": null,
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
       "Content": "<p>Updated December 8, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b><b>What and why</b></b></p><p>We're introducing <b>Insider Risk Management (IRM) triage agent summaries</b> in <i>Microsoft Defender</i>. This enhancement helps investigators review key risk insights directly from the Defender alert queue, reducing the need to switch between security tools during alert triage.</p><p>When the IRM triage agent is enabled and Insider Risk Management alerts are shared with Microsoft Defender, supported alerts will include AI-generated summaries such as alert categorization, investigation findings, observed risk patterns, and relevant user context. Investigators can continue to access the complete investigation experience in Microsoft Purview for deeper analysis.</p><p>This message is associated with Microsoft 365 Roadmap ID <a href=\"https://www.microsoft.com/microsoft-365/roadmap?filters=&amp;searchterms=567472\" rel=\"noopener noreferrer\" target=\"_blank\">567472</a>.</p><p><b><b>Rollout schedule</b></b></p><ul><li><b>Public Preview:</b> Beginning in <b>mid-August 2026 </b>and expected to complete in <b>early September 2026</b></li><li><b>General Availability (Worldwide):</b> Beginning in <b>late January 2027</b> (previously early December 2026) and expected to complete in <b>February 2027</b> (previously late December 2026)<b>&nbsp;</b></li></ul><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>Organizations that share Microsoft Purview Insider Risk Management alerts with Microsoft Defender</li><li>Organizations that have the IRM triage agent enabled and active</li><li>Security analysts and investigators who review Insider Risk Management alerts in Microsoft Defender</li></ul><p><i>Platforms and services</i></p><ul><li>Microsoft Defender</li><li>Microsoft Purview Insider Risk Management</li><li>Web</li></ul><p><i>What will happen</i></p><ul><li>Supported Insider Risk Management alerts in <i>Microsoft Defender</i> will display IRM triage agent summaries:&nbsp;</li><li><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/07/21315-1.png\"></li><li>Summaries may include alert categorization, investigation findings, identified risk patterns, and relevant user context.</li><li>The feature will be <b>enabled automatically</b> for organizations that meet the prerequisites.</li><li>Existing alert-sharing configurations between Insider Risk Management and Microsoft Defender will be preserved.</li><li>There is <b>no impact to existing configurations or workflows</b>.</li><li>After rollout, investigators can:<ul><li>Review Insider Risk Management alerts in <a href=\"https://sip.security.microsoft.com/alerts\" rel=\"noopener noreferrer\" target=\"_blank\">Microsoft Defender</a>.</li><li>Access the full investigation experience in <a href=\"https://sip.purview.microsoft.com/insiderriskmgmt/unifiedalertspage\" rel=\"noopener noreferrer\" target=\"_blank\">Microsoft Purview</a> when needed.</li></ul></li></ul><p><b><b>Action required and recommendations:</b></b></p><p>No action is required if your organization already meets the prerequisites.</p><p>Review the following to ensure readiness:</p><ul><li>Confirm that <a href=\"https://sip.purview.microsoft.com/insiderriskmgmt/unifiedalertspage\" rel=\"noopener noreferrer\" target=\"_blank\">Insider Risk Management alerts</a> are being shared with Microsoft Defender.</li><li>Confirm that the IRM triage agent is deployed and active.</li><li>Inform security operations and investigation teams about the new triage experience.</li><li>Update any internal documentation that references Insider Risk Management alert investigations.</li></ul><p><b><b>Compliance considerations</b></b></p><table style=\"border: 1px solid #000;\"><tbody><tr><td data-row=\"row-mxf1acdq-7\">Question</td><td data-row=\"row-mxf1acdq-7\">Answer</td></tr><tr><td data-row=\"row-mxf1acdq-8\">Does the change introduce or significantly modify AI/ML or agent capabilities that interact with or provide access to customer data?</td><td data-row=\"row-mxf1acdq-8\">Yes. IRM triage agent summaries are surfaced within Microsoft Defender and provide AI-generated investigation context derived from Insider Risk Management alert data.</td></tr></tbody></table>",
       "ContentType": "html"
     },
@@ -102,7 +356,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1506734\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771405Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1506734\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771406Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1506734\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771406Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1506734\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723965Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1506734\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723969Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1506734\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723969Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -904,7 +1158,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770285Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770286Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770287Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770289Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.077029Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722368Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722369Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.872237Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722371Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722371Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -1146,7 +1400,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1442614\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.077138Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1442614\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771381Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1442614\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723939Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1442614\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.872394Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -1649,7 +1903,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1577158\",\"Platform\":\"Android\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T21:07:26.077182Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1577158\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771821Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1577158\",\"Platform\":\"Android\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724536Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1577158\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724537Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
       },
       {
         "Name": "Summary",
@@ -2435,7 +2689,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771132Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771133Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771134Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771134Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723509Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.872351Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723511Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723511Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -2487,7 +2741,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771504Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771505Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771507Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771508Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724091Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724092Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724092Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724093Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -2538,7 +2792,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1523090\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770652Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1523090\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770653Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1523090\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722915Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1523090\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722916Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -2853,7 +3107,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1574658\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771962Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1574658\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771963Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1574658\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771964Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1574658\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724777Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1574658\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724778Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1574658\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724779Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -3036,7 +3290,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771848Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771849Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.077185Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771851Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724631Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724633Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724633Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724634Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -3310,7 +3564,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1455014\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771276Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1455014\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771277Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1455014\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723757Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1455014\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723758Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -3800,43 +4054,6 @@
       "Admin impact"
     ],
     "Title": "Microsoft Viva Engage: New left navigation controls for collapsing, resizing, and managing favorites",
-    "ViewPoint": {
-      "IsArchived": null,
-      "IsFavorited": null,
-      "IsRead": null
-    },
-    "Source": "messageCenter",
-    "AdditionalProperties": {}
-  },
-  {
-    "ActionRequiredByDateTime": null,
-    "Attachments": null,
-    "AttachmentsArchive": null,
-    "Body": {
-      "Content": "<p>We've released updates to the following update channel for Microsoft 365 Apps:</p>\n<ul><li>Current Channel</li></ul>\n<p><b>When this will happen:</b></p>\n<p>We'll be gradually rolling out this update of Microsoft 365 Apps to users on that update channel starting November 24th, 2026 (PST).</p>\n<p><b>How this will affect your organization:</b></p>\n<p>If your Microsoft 365 Apps clients are configured to automatically update from the Office Content Delivery Network (CDN), then no action is required.</p>\n<p>If you manage updates directly you can now download this latest update and begin deployment.</p>\n<p><b>What you need to do to prepare:</b></p>\n<p>To get more details about this update view the following release notes:</p>\n<ul><li><a href=\"https://learn.microsoft.com/officeupdates/current-channel#version-2611-november-24\" target=\"_blank\" rel=\"noopener noreferrer\">Current Channel</a></li></ul>",
-      "ContentType": "html"
-    },
-    "Category": "stayInformed",
-    "Details": [
-      {
-        "Name": "ExternalLink",
-        "Value": "https://learn.microsoft.com/officeupdates/"
-      }
-    ],
-    "EndDateTime": "2026-12-08T21:45:07.797Z",
-    "HasAttachments": false,
-    "Id": "MC1567225",
-    "IsMajorChange": false,
-    "LastModifiedDateTime": "2026-11-24T21:45:09.067Z",
-    "Services": [
-      "Microsoft 365 apps"
-    ],
-    "Severity": "normal",
-    "StartDateTime": "2026-11-24T21:45:07.797Z",
-    "Tags": [
-      "Feature update"
-    ],
-    "Title": "Updates available for Microsoft 365 Apps for Current Channel",
     "ViewPoint": {
       "IsArchived": null,
       "IsFavorited": null,
@@ -4640,7 +4857,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1562279\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0772058Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562279\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0772059Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562279\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.077206Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1562279\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724901Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562279\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724902Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562279\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724903Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -4806,7 +5023,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1559642\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.077011Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1559642\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770111Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1559642\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770113Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1559642\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722115Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1559642\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722117Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1559642\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722118Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -6289,7 +6506,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1443517\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771716Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443517\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771717Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443517\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771717Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1443517\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724405Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443517\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724406Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443517\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724407Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -6381,7 +6598,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1530615\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771457Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530615\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771458Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530615\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771459Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1530615\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724054Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530615\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724055Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530615\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724056Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -6429,7 +6646,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770457Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770458Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770459Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.077046Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770462Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770465Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722573Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722574Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722576Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722576Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722577Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722579Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -6744,7 +6961,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1556098\",\"Platform\":\"IOS\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771781Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1556098\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771782Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1556098\",\"Platform\":\"IOS\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724509Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1556098\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-09T00:20:30.872451Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
       },
       {
         "Name": "Summary",
@@ -7241,7 +7458,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1552392\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771043Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1552392\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771044Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1552392\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723403Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1552392\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723404Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -7335,7 +7552,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1552390\",\"Platform\":\"IOS\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770737Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1552390\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770738Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1552390\",\"Platform\":\"IOS\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723029Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1552390\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-09T00:20:30.872303Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
       },
       {
         "Name": "Summary",
@@ -7668,7 +7885,7 @@
     "Details": [
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1530611\",\"Platform\":\"Desktop\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770925Z\",\"LatestRing\":\"DeferredRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530611\",\"Platform\":\"Web\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770926Z\",\"LatestRing\":\"DeferredRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530611\",\"Platform\":\"All\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770927Z\",\"LatestRing\":\"DeferredRelease\",\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1530611\",\"Platform\":\"Desktop\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-09T00:20:30.872328Z\",\"LatestRing\":\"DeferredRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530611\",\"Platform\":\"Web\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723281Z\",\"LatestRing\":\"DeferredRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530611\",\"Platform\":\"All\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723282Z\",\"LatestRing\":\"DeferredRelease\",\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -7764,7 +7981,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1465768\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770566Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1465768\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770568Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1465768\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.077057Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1465768\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722799Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1465768\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722799Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1465768\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.87228Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -7935,45 +8152,6 @@
       "Admin impact"
     ],
     "Title": "Microsoft Teams: Automatic recording and transcription options align with admin policies",
-    "ViewPoint": {
-      "IsArchived": null,
-      "IsFavorited": null,
-      "IsRead": null
-    },
-    "Source": "messageCenter",
-    "AdditionalProperties": {}
-  },
-  {
-    "ActionRequiredByDateTime": "2026-12-09T08:00:00Z",
-    "Attachments": null,
-    "AttachmentsArchive": null,
-    "Body": {
-      "Content": "<p><b><b>What and why:</b></b></p><p>Claude models from Anthropic in Microsoft Copilot are coming into the <a href=\"https://learn.microsoft.com/en-us/privacy/eudb/eu-data-boundary-learn\" rel=\"noopener noreferrer\" target=\"_blank\">EU Data Boundary</a>. Starting in early December 2026, eligible organizations in the European Union (EU) and the European Free Trade Association (EFTA) will be able to use <a href=\"https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary\" rel=\"noopener noreferrer\" target=\"_blank\">Claude models in Copilot with processing within the EU Data Boundary</a>.</p><p>Claude models are currently disabled by default for tenants in the EU and EFTA. On December 9, 2026, Microsoft will enable Claude models for tenants that haven't made a selection for Anthropic under <b>AI providers operating as Microsoft subprocessors</b> in the Microsoft 365 admin center. With Claude models coming into the EU Data Boundary, we’re also simplifying the controls we provide admins by retiring the option to allow Claude models only in <a href=\"https://learn.microsoft.com/en-us/copilot/implement/copilot-anthropic-apps\" rel=\"noopener noreferrer\" target=\"_blank\">Copilot in Microsoft 365 apps</a>. Tenants using this option will move to All users on December 9.&nbsp;</p><p>Other selections you've already made will be respected. If you're already using Claude models, no action is needed, and processing moves into the EU Data Boundary automatically once available. If you don't want Claude models enabled by default, an admin can opt out before December 9, 2026. After December 9, admins can also disable the use of Claude models at any time.&nbsp;</p><p>Claude models in Copilot are covered by Microsoft's enterprise data protection, and the Microsoft <a href=\"https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all\" rel=\"noopener noreferrer\" target=\"_blank\">Product Terms</a> and <a href=\"https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA\" rel=\"noopener noreferrer\" target=\"_blank\">Data Protection Addendum</a> apply, except as otherwise disclosed in Microsoft Learn documentation.</p><p><b><b>Rollout schedule:</b></b></p><ul><li><b>Early December 2026:</b> Processing for Claude models in Copilot moves into the EU Data Boundary.</li><li><b>December 9, 2026:</b> Microsoft enables Claude models for tenants that haven't made a selection, and the option to allow them only in Copilot in Microsoft 365 apps will be retired. Admins can disable Claude models or limit access at any time.</li></ul><p><b><b>Impact on your organization:</b></b></p><p><b>Who is affected:</b></p><ul><li>Admins of EU Data Boundary-eligible tenants in the EU and EFTA who manage access to AI models in Microsoft Copilot.</li><li>Users in these tenants who will have access to Claude models across Microsoft Copilot experiences and in Microsoft Copilot Studio.</li></ul><p><b>What will happen:</b></p><ul><li><b>If you haven't made a selection:</b> Claude models will be enabled for all users on December 9, 2026.</li><li><b>If you've already enabled Claude models:</b> Your user and group assignments don't change, and processing for these models moves into the EU Data Boundary automatically once available.</li><li><b>If you've allowed Claude models only in Copilot in Microsoft 365 apps:</b> On December 9, 2026, this option will be retired and your selection will move to <b>All users</b>. To turn Claude models off or limit access instead, select <b>No users</b> or <b>Specific users and groups</b> before that date.</li><li><b>If you've disabled Claude models:</b> Your selection will be respected.</li><li>Until early December 2026, Claude models aren’t covered by the EU Data Boundary processing commitment.&nbsp;</li><li><a href=\"https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-subprocessor#opt-in-to-allow-use-of-anthropic-models-with-data-retention\" rel=\"noopener noreferrer\" target=\"_blank\">Anthropic models with Data Retention</a> are governed by a separate setting and aren’t part of this change.</li></ul><p><b><b>Action required / Recommendations:</b></b></p><ul><li><b>No action is required</b> if you haven't made a selection and want Claude models enabled for all users on December 9, 2026.</li><li><b>To opt out or limit access:</b> Before December 9, 2026, go to the Microsoft 365 admin center &gt; <b>Copilot</b> &gt; <b>Settings</b> &gt; <b>View all</b> &gt; <b>AI providers operating as Microsoft subprocessors</b> &gt; <b>Anthropic</b>. Select <b>No users</b> to opt out, or <b>Specific users and groups</b> to limit access to the people you choose. Then select <b>Save</b>.</li><li>You need the AI Administrator or Global Administrator role to change this setting.</li><li>Let your helpdesk and compliance teams know about this change.</li></ul><p><b><b>Compliance considerations:</b></b></p><table style=\"border: 1px solid #000;\"><tbody><tr><td data-row=\"2\">Admin controls</td><td data-row=\"2\">Tenants that haven't made an Anthropic selection, or that allow Claude models only in Copilot in Microsoft 365 apps, move to <b>All users</b>, and that option is retired. Other selections (<b>All users, No users</b>, or <b>Specific users and groups</b>) are respected.&nbsp;</td></tr><tr><td data-row=\"3\">Data processing</td><td data-row=\"3\">Anthropic continues to operate as a Microsoft subprocessor. For eligible tenants, processing for Claude models in Copilot moves into the EU Data Boundary once available.</td></tr><tr><td data-row=\"4\">AI/ML capabilities</td><td data-row=\"4\">Claude models become available across Copilot experiences for users in tenants that haven't made a selection or that allow them only in Copilot in Microsoft 365 apps.</td></tr></tbody></table><p><b><b>Learn more:</b></b></p><ul><li><a href=\"https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary\" rel=\"noopener noreferrer\" target=\"_blank\">Bringing Claude models in Microsoft Copilot into the EU Data Boundary</a>&nbsp;</li><li><a href=\"https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-subprocessor\" rel=\"noopener noreferrer\" target=\"_blank\">Claude models from Anthropic in Microsoft Online Services</a>&nbsp;</li><li><a href=\"https://learn.microsoft.com/en-us/privacy/eudb/eu-data-boundary-learn\" rel=\"noopener noreferrer\" target=\"_blank\">EU Data Boundary</a>&nbsp;</li><li><a href=\"https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-subprocessor-overview\" rel=\"noopener noreferrer\" target=\"_blank\">Overview of AI subprocessors</a>&nbsp;</li></ul>",
-      "ContentType": "html"
-    },
-    "Category": "planForChange",
-    "Details": [
-      {
-        "Name": "Summary",
-        "Value": "Starting December 9, 2026, Claude models in Microsoft Copilot will be enabled by default for eligible EU and EFTA tenants, with data processing moved into the EU Data Boundary. Admins can opt out or limit access before that date via the Microsoft 365 admin center."
-      }
-    ],
-    "EndDateTime": "2027-02-22T08:00:00Z",
-    "HasAttachments": false,
-    "Id": "MC1546438",
-    "IsMajorChange": true,
-    "LastModifiedDateTime": "2026-11-10T01:07:53.443Z",
-    "Services": [
-      "Microsoft 365 Copilot Chat"
-    ],
-    "Severity": "normal",
-    "StartDateTime": "2026-11-10T00:38:00Z",
-    "Tags": [
-      "New feature",
-      "User impact",
-      "Admin impact"
-    ],
-    "Title": "Action may be required: Claude models in Copilot are coming into the EU Data Boundary and will be enabled by default",
     "ViewPoint": {
       "IsArchived": null,
       "IsFavorited": null,
@@ -8969,7 +9147,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1540349\",\"Platform\":\"Android\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770622Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1540349\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770623Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1540349\",\"Platform\":\"Android\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722834Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1540349\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722835Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
       },
       {
         "Name": "Summary",
@@ -9703,7 +9881,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770765Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770766Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770768Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770769Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770771Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770772Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723056Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723057Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723058Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723059Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.872306Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723062Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -9755,7 +9933,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1467357\",\"Platform\":\"IOS\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771689Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1467357\",\"Platform\":\"All\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-08T21:07:26.077169Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1467357\",\"Platform\":\"IOS\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724374Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1467357\",\"Platform\":\"All\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724379Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -9855,7 +10033,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1447682\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770177Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1447682\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770178Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1447682\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770181Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1447682\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722158Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1447682\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722159Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1447682\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.872216Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -9907,7 +10085,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771905Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771906Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771907Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771909Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771911Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724676Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724676Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724677Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724678Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724679Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -9959,7 +10137,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1466307\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770405Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1466307\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770407Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1466307\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770408Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1466307\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722513Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1466307\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722514Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1466307\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722515Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -10011,7 +10189,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1317836\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771612Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1317836\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771613Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1317836\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771614Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1317836\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724282Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1317836\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724283Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1317836\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724283Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -10063,7 +10241,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1330891\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.077099Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1330891\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770991Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1330891\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770991Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1330891\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723366Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1330891\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723367Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1330891\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723367Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -10115,7 +10293,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1323270\",\"Platform\":\"Desktop\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770676Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1323270\",\"Platform\":\"Mac\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770677Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1323270\",\"Platform\":\"All\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770678Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1323270\",\"Platform\":\"Desktop\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722941Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1323270\",\"Platform\":\"Mac\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722942Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1323270\",\"Platform\":\"All\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722943Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -10577,7 +10755,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1536056\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771551Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1536056\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771551Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1536056\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771552Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1536056\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724185Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1536056\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724186Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1536056\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724187Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -11154,44 +11332,6 @@
     "Attachments": null,
     "AttachmentsArchive": null,
     "Body": {
-      "Content": "<p><b><b>What and why</b></b></p><p>We're updating the default message layout for new Microsoft Teams channels created through the Microsoft Graph v1.0 Create channel API (<code>POST /v1.0/teams/{team-id}/channels</code>). When a channel creation request doesn't specify the <code>layoutType</code> property, the new channel will use the Threads layout instead of the Posts layout.</p><p>This change applies only to newly created channels. Existing channels won't change.</p><p><b><b>Rollout schedule</b></b></p><ul><li><b>General Availability (Worldwide, GCC, GCC High, DoD):</b> Beginning in <b>late November 2026</b> and expected to complete by <b>late November 2026</b></li></ul><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>Organizations with applications, scripts, or automated provisioning workflows that create Microsoft Teams channels through Microsoft Graph without specifying the <code>layoutType</code> property</li></ul><p><i>Platforms and services</i></p><ul><li>Microsoft Teams and Microsoft Graph v1.0 Create channel API</li></ul><p><b>What will happen</b></p><ul><li>If <code>layoutType</code> is omitted, new channels will use the Threads layout instead of the Posts layout.</li><li>If <code>\"layoutType\": \"post\"</code> is specified, new channels will use the Posts layout.</li><li>If <code>\"layoutType\": \"chat\"</code> is specified, new channels will use the Threads layout.</li><li>The API value for the Threads layout is <code>\"chat\"</code>, not <code>\"threads\"</code>.</li><li>Existing channels won't change.</li><li>Channel creation requests that explicitly specify a supported layout aren't affected.</li></ul><p><b><b>Action required and recommendations</b></b></p><ul><li>Notify developers and owners of applications or automation that create Teams channels through Microsoft Graph.</li><li>If your organization requires new channels to continue using the Posts layout, update channel creation requests to explicitly include <code>\"layoutType\": \"post\"</code> before rollout begins.</li><li>For third-party solutions, contact the provider to confirm how the solution specifies the channel layout.</li><li>If Threads is your desired layout, no request changes are required to adopt the new default.</li><li>Review and test dependent workflows for compatibility with Threads.</li></ul><p><b>Learn more</b></p><ul><li><a href=\"https://learn.microsoft.com/graph/api/channel-post?view=graph-rest-1.0&amp;tabs=http#example-3-create-a-channel-with-chat-layout-type\" rel=\"noopener noreferrer\" target=\"_blank\">Create channel - Microsoft Graph v1.0 | Microsoft Learn</a></li></ul><p><b><b>Compliance considerations</b></b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
-      "ContentType": "html"
-    },
-    "Category": "planForChange",
-    "Details": [
-      {
-        "Name": "Summary",
-        "Value": "Starting late November 2026, new Microsoft Teams channels created via Microsoft Graph without a specified layoutType will default to the Threads layout (\"chat\"). Existing channels remain unchanged. Organizations should update automation to specify \"post\" if Posts layout is required or test workflows for compatibility with Threads."
-      }
-    ],
-    "EndDateTime": "2026-12-30T08:00:00Z",
-    "HasAttachments": false,
-    "Id": "MC1530957",
-    "IsMajorChange": false,
-    "LastModifiedDateTime": "2026-10-29T23:11:49.48Z",
-    "Services": [
-      "Microsoft Teams"
-    ],
-    "Severity": "normal",
-    "StartDateTime": "2026-10-29T23:11:52Z",
-    "Tags": [
-      "User impact",
-      "Admin impact"
-    ],
-    "Title": "Microsoft Teams: Threads will become the default layout for new channels created with Microsoft Graph",
-    "ViewPoint": {
-      "IsArchived": null,
-      "IsFavorited": null,
-      "IsRead": null
-    },
-    "Source": "messageCenter",
-    "AdditionalProperties": {}
-  },
-  {
-    "ActionRequiredByDateTime": null,
-    "Attachments": null,
-    "AttachmentsArchive": null,
-    "Body": {
       "Content": "<p>Updated October 29, 2026: We have updated the timeline. Thank you for your patience.&nbsp;&nbsp;&nbsp;</p><p><b><b>Introduction:</b></b></p><p>We’re introducing a simpler way to view conversations in <i>Viva Engage communities</i>, organized by recent posts rather than recent activity. This new view is designed to make it easier for users to follow discussions and will be available as an option, alongside the current system, for those who prefer sorting by recent activity and filtering to new conversations only.</p><p>This message is associated with Microsoft 365 Roadmap ID <a href=\"https://www.microsoft.com/microsoft-365/roadmap?filters=&amp;searchterms=513275\" rel=\"noopener noreferrer\" target=\"_blank\">513275</a>.</p><p><b><b>When this will happen:</b></b></p><p><b>General Availability (Worldwide): </b>We will begin rolling out in November 2026 (previously October) and expect to complete by the end of November 2026 (previously end of October).&nbsp;</p><p><b><b>How this will affect your organization:</b></b></p><p>This change should align better with how people expect to browse and engage with content in their communities, while still preserving the triage flow for those who prefer it.</p><p><b>Who is affected:</b> All Viva Engage users in your organization.</p><p><b>Current experience:</b></p><ul><li>Communities default to “new” and “recent activity” if there’s any new content (posts or replies).</li><li>If there’s no new content, the feed falls back to “all.”</li><li>Unread indicators on content only exist in the “new” feed.</li></ul><p><b>New experience:</b></p><ul><li>The feature will be <b>ON by default</b>.</li><li>Communities will default to “all” and “recent posts”:</li></ul><p><img src=\"https://cxcs.microsoft.net/static/public/messagecenter/neutral/f69d6653-11e2-483c-b294-eefcee2a99d4/0ffa13ee2548d3211499540d4c97bfb9e0ffa654.png\" alt=\"user settings\"></p><ul><li>Unread indicators will exist in both the “new” and “all” feeds.</li><li>A sticky user preference will be introduced:<ul><li>If someone changes the feed (new/all) or sort order (recent posts/recent activity), we will maintain that setting across their communities.</li><li>If someone picks “new” and there’s no new content in the next community, we will fall back to “all” for that community visit, but “new” will remain the preference for that user.</li></ul></li></ul><p><b><b>What you can do to prepare:</b></b></p><p>No action is required.</p><p><b><b>Compliance considerations:</b></b></p><p>No compliance considerations identified, review as appropriate</p>",
       "ContentType": "html"
     },
@@ -11417,7 +11557,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1530613\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771231Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530613\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771232Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530613\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771233Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1530613\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723723Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530613\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723724Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530613\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723725Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -12458,7 +12598,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1523087\",\"Platform\":\"IOS\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770372Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1523087\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770374Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1523087\",\"Platform\":\"IOS\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722482Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1523087\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722483Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
       },
       {
         "Name": "Summary",
@@ -12508,7 +12648,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1523086\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770257Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1523086\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770258Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1523086\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722253Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1523086\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8722254Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -13576,7 +13716,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1473153\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771181Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1473153\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771182Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1473153\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771183Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1473153\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723624Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1473153\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723625Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1473153\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723626Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -13998,7 +14138,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1419798\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.077201Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1419798\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0772011Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1419798\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0772012Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1419798\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724867Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1419798\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724868Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1419798\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8724869Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -15419,7 +15559,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1404321\",\"Platform\":\"IOS\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0769814Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1404321\",\"Platform\":\"All\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0769822Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1404321\",\"Platform\":\"IOS\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8721807Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1404321\",\"Platform\":\"All\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-09T00:20:30.872181Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -18466,7 +18606,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771304Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771306Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771307Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771308Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.077131Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723834Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723835Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723836Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723838Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723839Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -19330,7 +19470,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770878Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770879Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.077088Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0770881Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723187Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723188Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723189Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.872319Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -19637,7 +19777,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771074Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771075Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771075Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-08T21:07:26.0771076Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723465Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723465Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723466Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-09T00:20:30.8723467Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
