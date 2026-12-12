@@ -4,6 +4,244 @@
     "Attachments": null,
     "AttachmentsArchive": null,
     "Body": {
+      "Content": "<p>Updated December 11, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b>What and Why:</b></p><p>Microsoft Teams is updating how administrators and meeting organizers configure AI for Teams meetings. The existing Copilot meeting policy is being replaced by two more specific policies:</p><ul><li><b>MeetingAI</b> - controls whether Copilot, Facilitator, Intelligent Recap, and other AI features are available in meetings.</li><li><b>TranscriptionWithMeetingAI</b> - controls whether transcription starts automatically when meeting AI is turned on.</li></ul><p>This gives administrators clearer, more predictable control over whether AI is available and whether it requires (or works without) transcription, including the ability to enforce Copilot off. Organizers also gain more visibility into, and in some cases control over, these settings directly from the meeting options.</p><p>Meeting options are also being updated to make AI controls easier to understand and to provide more granular control over who can enable, manage, and use AI capabilities, including a new who can manage option that replaces the existing Allow Copilot and Facilitator meeting option:</p><ul><li><b>Who can manage AI</b> - replaces the existing Allow Copilot and Facilitator option and determines who can turn Copilot and other AI features on or off during a meeting. If an admin turns Meeting AI off, this option is set to No one.</li><li><b>Who can use AI</b> - provides more granular control over which meeting participants can use Copilot and other AI capabilities.</li><li><b>Start Transcription with AI</b> - lets organizers choose whether transcription starts with AI. Administrators can also control this option through Teams admin center.</li><li><b>Intelligent Recap controls</b> - lets organizers decide whether an Intelligent Recap is created when Copilot is turned on, including for meetings where a transcript is not created.</li></ul><p></p><p><b>Rollout Schedule:</b></p><p>Public Preview (Worldwide): We will begin rolling out in late January 2027 (previously mid-January) and expect to complete by early February 2027 (previously end of January).</p><p>General Availability (Worldwide): We will begin rolling out in mid-February 2027 (previously mid-January) and expect to complete by end of February 2027 (previously end of January).</p><p></p><p><b>Impact on Your Organization:</b></p><p>Today, the Copilot policy combines whether AI is available in a meeting with whether a saved transcript is required. After this update, these behaviors are represented by two separate settings:</p><ul><li>Allow AI in meetings: On / Off, but organizers can change / Off, and organizers cannot change</li><li>Start transcription when AI is turned on: On, but organizers can change / On, and organizers cannot change / Off</li></ul><p>To keep the experience predictable and avoid invalid combinations: if MeetingAI is set to enforced off, transcription will also be turned off; if transcription is then turned back on, MeetingAI will no longer be enforced off.</p><p>In PowerShell, administrators will use <code>MeetingAI</code> and <code>TranscriptionWithMeetingAI</code> instead of the existing Copilot policy. Once the new controls are enabled, the Copilot policy can no longer be updated directly - attempts will return guidance to use the new policies.</p><p>What happens to existing configurations: Microsoft will perform a one-time update mapping each existing Copilot value to the corresponding <code>MeetingAI</code> and <code>TranscriptionWithMeetingAI</code> values, preserving the current effective behavior for your organization. Administrators do not need to recreate their policies. Examples include:</p><table style=\"border: 1px solid #000;\"><tbody><tr><td data-row=\"row-mvv7lqqs-7\"><b>Existing configuration</b></td><td data-row=\"row-mvv7lqqs-7\"><b>MeetingAI</b></td><td data-row=\"row-mvv7lqqs-7\"><b>TranscriptionWithMeetingAI</b></td></tr><tr><td data-row=\"row-mvv7lqqs-8\">Copilot is on and uses a saved transcript by default</td><td data-row=\"row-mvv7lqqs-8\">On</td><td data-row=\"row-mvv7lqqs-8\">On, but organizers can change</td></tr><tr><td data-row=\"row-mvv7lqqs-9\">Copilot is on and a saved transcript is required</td><td data-row=\"row-mvv7lqqs-9\">On</td><td data-row=\"row-mvv7lqqs-9\">On, and organizers cannot change</td></tr><tr><td data-row=\"row-mvv7lqqs-10\">Copilot is available without transcription</td><td data-row=\"row-mvv7lqqs-10\">On</td><td data-row=\"row-mvv7lqqs-10\">Off</td></tr><tr><td data-row=\"row-mvv7lqqs-11\">Copilot is off, but organizers can enable it</td><td data-row=\"row-mvv7lqqs-11\">Off, but organizers can change</td><td data-row=\"row-mvv7lqqs-11\">Based on the existing transcription configuration</td></tr><tr><td data-row=\"row-mvv7lqqs-12\">Copilot is enforced off</td><td data-row=\"row-mvv7lqqs-12\">Off, and organizers cannot change</td><td data-row=\"row-mvv7lqqs-12\">Off</td></tr></tbody></table><p>The <code>Transcription</code> policy remains available and continues to control whether transcription is allowed. The new <code>TranscriptionWithMeetingAI</code> policy controls whether transcription starts when meeting AI is turned on.</p><p>The new settings will appear in the Teams admin center meeting policy under <b>Recording and transcription</b> and <b>Copilot and other AI:</b></p><p><i>Screenshot 1 - Teams Admin Center: Meeting Policies</i></p><p><img src=\"\nhttps://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/11/22279-1.png\" width=\"400\"></p><p><i>Screenshot 2 - Meeting options: Recording &amp; Transcription&nbsp;</i></p><p><img src=\"\nhttps://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/11/22279-2.png\" width=\"400\"></p><p><i>Screenshot 3 - Meeting options: Copilot and other AI</i></p><p><img src=\"\nhttps://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/11/22279-3.png\" width=\"400\"></p><p><i>Screenshot 4 - Teams Admin Center: Meeting Templates</i></p><p><img src=\"\nhttps://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/11/22279-4.png\" width=\"400\"></p><p>These screenshots show the new <b>Start transcription when AI is turned on</b> control and <b>Allow AI in all meetings</b> control, including the Teams Admin Center options administrators can use to set defaults or prevent organizers from changing the configured behavior.</p><p></p><p><b>Action Required/Recommendations:</b></p><p>No admin action is required to migrate existing configurations. Before rollout, we recommend admins:</p><ul><li>Review any automation or scripts that read or update the Copilot meeting policy, and update them to use MeetingAI and TranscriptionWithMeetingAI.</li><li>Review custom tooling, runbooks, or documentation referencing the Copilot policy.</li><li>Inform Teams administrators that existing behavior will now be represented by two settings in Teams admin center.</li><li>Confirm the mapped configuration reflects intended behavior once the new controls are available.</li></ul><p>If you do not use PowerShell or custom automation to manage Teams meeting policies, no action is required. Existing configurations will be mapped automatically.</p><p></p><p><b>Compliance considerations:</b></p><p>This change affects administrative controls over AI and transcription availability in meetings but does not alter how existing customer data is processed or stored. Review AI and transcription governance policies for your organization as appropriate.</p>",
+      "ContentType": "html"
+    },
+    "Category": "planForChange",
+    "Details": [
+      {
+        "Name": "RoadmapIds",
+        "Value": "577399"
+      },
+      {
+        "Name": "Summary",
+        "Value": "Microsoft Teams is replacing the Copilot meeting policy with two new policies—MeetingAI and TranscriptionWithMeetingAI—for clearer control of AI and transcription in meetings. Rollout begins January 2027. Existing settings will be auto-mapped; admins should update scripts and inform teams accordingly. No data processing changes occur."
+      },
+      {
+        "Name": "Platforms",
+        "Value": "Android, Desktop, iOS, Mac, Web"
+      }
+    ],
+    "EndDateTime": "2027-04-05T08:00:00Z",
+    "HasAttachments": false,
+    "Id": "MC1532253",
+    "IsMajorChange": false,
+    "LastModifiedDateTime": "2026-12-11T22:26:28.623Z",
+    "Services": [
+      "Microsoft Teams"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2026-10-30T22:07:08Z",
+    "Tags": [
+      "Updated message",
+      "Feature update",
+      "Admin impact"
+    ],
+    "Title": "Enhanced Copilot and AI controls for meetings",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": null,
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
+      "Content": "<p>Updated December 11, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b><b>What and why</b></b></p><p>Users will soon be able to register a passkey as their first multifactor authentication method. Previously, people had to set up an alternate MFA method like SMS or Voice before they could add a passkey (FIDO2), Windows Hello for Business, macOS Platform SSO. That extra step pushed users toward weaker methods and slowed the move to phishing-resistant sign-in. Now password-only users can go straight to a passkey, making it easier to adopt strong authentication from day one. As part of this work, we will also be enabling Authenticator App passwordless sign-in to be a user's first registered MFA method.&nbsp;</p><p><b><b>Rollout schedule</b></b></p><p>This feature will roll out in phases:&nbsp;</p><ul><li><b>Phase 1</b>: Support for synced passkeys, Microsoft Entra passkeys on Windows, and FIDO2 security keys. General Availability (Worldwide, GCC): We will begin rolling out in <b>mid-December 2026</b> (previously early November 2026) and expect to complete by <b>late January 2027 </b>(previously late November 2026).&nbsp;</li><li><b>Phase 2</b>: Support for Windows Hello for Business, macOS Platform SSO, Authenticator App passkey, and Authenticator App passwordless sign-in. General Availability (Worldwide, GCC): We will begin rolling out in <b>late January 2027 </b>(previously early January 2027) and expect to complete by <b>late March 2027</b> (previously late February 2027).</li></ul><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>Users who have not yet registered a multifactor authentication method</li><li>Identity and security administrators responsible for authentication onboarding and registration policies</li></ul><p><i>Platforms and services</i></p><ul><li>Microsoft Entra ID</li><li>Passkeys (FIDO2)</li><li>Windows Hello for Business</li><li>macOS Platform SSO</li><li>Microsoft Authenticator passwordless sign-in</li></ul><p><i>What will happen</i></p><ul><li>Password-only users will be able to register passkeys or passwordless sign-in as their first MFA method.</li><li>Users will no longer need to register a method such as SMS or voice before registering a passkey (FIDO2), Windows Hello for Business, macOS Platform SSO, or Authenticator passwordless sign-in.</li><li>Organizations may see reduced registration friction and increased adoption of phishing-resistant authentication methods.</li><li>Users who are enabled for passkeys will be prompted to register a passkey by default when completing applicable registration experiences, including those triggered by multifactor authentication (MFA) enforcement and Conditional Access authentication strengths. Security Defaults MFA registration prompts will adopt this experience in January–February 2027.</li></ul><p><b><b>Action required and recommendations</b></b></p><p>No action is required for this change.</p><p>We recommend that administrators:</p><ul><li>Review Conditional Access policies related to security information registration.</li><li>Consider requiring MFA to register security information if additional verification is required by your organization.</li><li>Review your user onboarding and registration guidance and update it as needed to reflect that eligible users may be prompted to register a passkey by default.</li></ul><p>Learn more&nbsp;</p><ul><li>(To be updated closer to rollout) <a href=\"https://learn.microsoft.com/entra/identity/authentication/how-to-register-passkey\" rel=\"noopener noreferrer\" target=\"_blank\">Register a synced passkey (FIDO2) | Authentication | Microsoft Entra ID | Microsoft Learn</a></li></ul><p><b><b>Compliance considerations</b></b></p><table style=\"border: 1px solid #000;\"><tbody><tr><td data-row=\"row-mu1l5vpg-35\">Question</td><td data-row=\"row-mu1l5vpg-35\">Answer</td></tr><tr><td data-row=\"row-mu1l5vpg-36\">Does the change include an admin control?</td><td data-row=\"row-mu1l5vpg-36\">Yes. Administrators can control which authentication methods users are allowed to register through existing Microsoft Entra authentication method policies and Conditional Access policies.</td></tr><tr><td data-row=\"row-mu1l5vpg-37\">Does the change affect access or authentication controls?</td><td data-row=\"row-mu1l5vpg-37\">Yes. The update changes how users register multifactor authentication methods by allowing eligible users to register supported passkeys or passwordless authentication methods as their first MFA method.</td></tr><tr><td data-row=\"row-mu1l5vpg-38\">Can administrators govern the feature through existing Microsoft Entra controls?</td><td data-row=\"row-mu1l5vpg-38\">Yes. Administrators retain control over the feature through Microsoft Entra authentication method policies and Conditional Access configurations.</td></tr></tbody></table>",
+      "ContentType": "html"
+    },
+    "Category": "stayInformed",
+    "Details": [
+      {
+        "Name": "Summary",
+        "Value": "Microsoft Entra will allow users to register passkeys or passwordless sign-in as their first multifactor authentication method, removing the need to register weaker methods first. The rollout begins mid-December 2026, improving phishing-resistant authentication adoption with admin controls via existing policies."
+      }
+    ],
+    "EndDateTime": "2027-05-03T07:00:00Z",
+    "HasAttachments": false,
+    "Id": "MC1450133",
+    "IsMajorChange": false,
+    "LastModifiedDateTime": "2026-12-11T21:59:18.273Z",
+    "Services": [
+      "Microsoft Entra"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2026-08-07T21:55:44Z",
+    "Tags": [
+      "Updated message",
+      "New feature",
+      "User impact",
+      "Admin impact"
+    ],
+    "Title": "Microsoft Entra: Users can register a passkey or passwordless sign-in as their first multifactor authentication method",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": null,
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
+      "Content": "<p>Updated December 11, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b><b>What and why</b></b></p><p>Microsoft Entra will soon recognize Windows Hello for Business (WHfB) and macOS Platform Single Sign-On (PSSO) as standalone multifactor authentication (MFA) factors in supported authentication scenarios.</p><p>Today, WHfB and macOS PSSO can satisfy MFA requirements during primary sign-in, but users may still be required to register and use an additional passkey or authentication method for certain step-up authentication prompts, Authentication Strength policies, and sign-in frequency checks.</p><p>After this rollout, users who authenticate with WHfB or macOS PSSO will be able to satisfy supported MFA requirements without registering an additional passkey. This change helps organizations expand the use of phishing-resistant authentication methods and reduce reliance on less secure authentication methods. As part of this change, a user's WHfB and macOS PSSO credentials will be displayed in My Security Info as auto-registered passkeys.</p><p><b><b>Rollout schedule</b></b></p><ul><li><b>Phase 1</b>: WHfB or macOS PSSO satisfy supported MFA requirements at sign-in, including step-up prompts, Authentication Strength policies and sign-in frequency checks General Availability (Worldwide and GCC): Beginning in <b>early December 2026</b> (previously early November 2026) and expected to complete in <b>mid-January 2027</b> (previously late December 2026).&nbsp;</li><li><b>Phase 2</b>: WHfB or macOS PSSO count toward a user being MFA-capable in My Security Info General Availability (Worldwide and GCC): Beginning in <b>early January 2027</b> (previously early November 2026) and expected to complete in <b>late January 2027</b> (previously late December 2026).</li></ul><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>Organizations using Microsoft Entra ID</li><li>Users who authenticate with Windows Hello for Business</li><li>Users who authenticate with macOS Platform SSO</li><li>Organizations using Conditional Access Authentication Strength policies</li></ul><p><i>Platforms and services</i></p><ul><li>Microsoft Entra ID</li><li>Windows Hello for Business</li><li>macOS Platform SSO</li><li>Conditional Access</li><li>Authentication Strength policies</li></ul><p><i>What will happen</i></p><p>After rollout:</p><ul><li>Users signing in with WHfB or macOS PSSO can complete supported MFA challenges without requiring a separate passkey.</li><li>WHfB and macOS PSSO will satisfy supported MFA requirements for step-up authentication scenarios.</li><li>WHfB and macOS PSSO can be used during 2FA to satisfy supported Authentication Strength policy requirements.</li><li>WHfB and macOS PSSO can be used during 2FA to satisfy supported sign-in frequency challenge requirements.</li><li>Users whose only MFA method is WHfB or macOS PSSO will be considered MFA-capable.</li><li>Users who sign in with only a password will no longer be automatically prompted to register an additional MFA method if WHfB or macOS PSSO is their only registered MFA credential.</li><li>Users with WHfB or macOS PSSO credentials, will be able to see them listed in My Security Info as auto-registered passkeys.</li></ul><p><b><b>Action required and recommendations</b></b></p><p>No configuration changes are required.</p><p>We recommend reviewing user onboarding and MFA registration processes before rollout. Because WHfB and macOS PSSO credentials are device-bound, users may not be able to complete MFA challenges from devices where those credentials are not available.</p><p>Recommended actions:</p><ul><li>Update onboarding guidance to ensure users register at least one portable MFA method.</li><li>Consider requiring users to register a synced passkey or Microsoft Authenticator passkey in addition to WHfB or macOS PSSO.</li><li>Review custom Authentication Strength policies to confirm WHfB and macOS PSSO are allowed where appropriate.</li><li>Update user documentation because users with only WHfB or macOS PSSO registered will no longer be automatically guided to register an additional MFA method.</li></ul><p><b>Learn more </b>(To be updated closer to GA rollout.)</p><ul><li><a href=\"https://learn.microsoft.com/windows/security/identity-protection/hello-for-business/deploy/\" rel=\"noopener noreferrer\" target=\"_blank\">Plan a Windows Hello for Business deployment | Security | Windows | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/windows/security/identity-protection/hello-for-business/deploy/prepare-users\" rel=\"noopener noreferrer\" target=\"_blank\">Prepare users to provision and use Windows Hello for Business | Security | Windows | Microsoft Learn</a></li></ul><p><b><b>Compliance considerations</b></b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
+      "ContentType": "html"
+    },
+    "Category": "planForChange",
+    "Details": [
+      {
+        "Name": "Summary",
+        "Value": "Microsoft Entra will recognize Windows Hello for Business and macOS Platform SSO as standalone MFA factors starting December 2026, allowing these methods to satisfy MFA requirements without additional passkeys. Users’ credentials will auto-register as passkeys, enhancing phishing resistance. No configuration changes are needed, but onboarding guidance should be updated."
+      }
+    ],
+    "EndDateTime": "2027-03-01T08:00:00Z",
+    "HasAttachments": false,
+    "Id": "MC1450134",
+    "IsMajorChange": false,
+    "LastModifiedDateTime": "2026-12-11T21:56:11.863Z",
+    "Services": [
+      "Microsoft Entra"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2026-08-07T21:56:10Z",
+    "Tags": [
+      "Updated message",
+      "Feature update",
+      "User impact",
+      "Admin impact"
+    ],
+    "Title": "Microsoft Entra: Windows Hello for Business and macOS Platform SSO as standalone MFA factors",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": null,
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
+      "Content": "We are announcing the ability to configure agent non-response timeout rules in Dynamics 365 Contact Center. This feature will reach public preview on January 11, 2027.<br><br>  \n<b>How does this affect me?</b><br>\nWith this feature, administrators can configure a timer for an agent's unanswered turn and automatically send informational messages and route the conversation to a human-support path or end the conversation.<br><br>\nKey functionality of this feature includes:<ul>\n<li><b>Detect silent agent failures</b>: Set how long Contact Center waits for the agent to reply. The minimum supported timeout is 30 seconds. If the agent replies before the configured period expires, the timer is canceled and no fallback action runs.</li>\n<li><b>Choose the fallback action</b>: You can route the conversation to a specific customer service representative queue. You can release the conversation to your workstream's routing rules, optionally setting up to five workstream context variables before routing. You can also simply end the conversation.</li>\n<li><b>Keep everyone informed</b>: You can send automated messages to customers and customer service representatives, and select the recipient, language, message text, and fallback language.</li>\n<li><b>Live chat and asynchronous messaging</b>: For the live chat channel, Contact Center monitors whether the agent sends an initial greeting after the customer starts the chat.</li></ul>\nDuring public preview, nothing changes until you create a rule. You need to create the agent non-response rule explicitly for each workstream you want to protect. This feature applies to all Contact Center digital messaging channels and works for both Copilot Studio and Azure agents integrated with Contact Center.<br><br>\n<b>What action do I need to take?</b><br>\nTo try this feature, in the Copilot Service admin center go to Agent experience and select Productivity, then navigate to Timeout rules and select Manage. Create a rule and choose agent non-response time as the trigger. Choose a value longer than the agent's longest expected response time under normal operating conditions and test in a non-production environment first.",
+      "ContentType": "html"
+    },
+    "Category": "stayInformed",
+    "Details": [],
+    "EndDateTime": "2027-01-11T21:42:47Z",
+    "HasAttachments": false,
+    "Id": "MC1588605",
+    "IsMajorChange": false,
+    "LastModifiedDateTime": "2026-12-11T21:46:58.733Z",
+    "Services": [
+      "Dynamics 365 Apps"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2026-12-11T21:42:47Z",
+    "Tags": [
+      "New feature"
+    ],
+    "Title": "Dynamics 365 Contact Center - Configure agent non-response timeout rules",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": null,
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
+      "Content": "<p>Updated December 11, 2026: We will not be moving the Copilot Agent Dashboard to general availability. The Copilot Agent Dashboard will remain in preview until the preview ends on January 15, 2027. After this date, the Copilot Agent Dashboard, its export, and the agent insights and entry points in the Adoption tab of the Copilot Dashboard will no longer be available. To keep historical data, export it before January 15, 2027. Agent reporting will continue to be available through the Agent 365 Dashboard in Viva Insights and the Agent 365 Business Analytics app.</p><p><b><b>Introduction</b></b></p><p>We are ending the Copilot Agent Dashboard preview and its associated export capabilities. This means that you will <b>not have access</b> to the following dashboard after January 15, 2027:&nbsp;</p><p>We planned to introduce the <i>Agent Dashboard</i>, a new dashboard available as part of <i>Copilot Analytics</i> in Microsoft Viva. This dashboard provided visibility into key agent adoption trends and associated Copilot credit usage. It supported insights into agents used within Microsoft 365 Copilot, which may be:</p><ul><li>Built using Microsoft Copilot Studio, SharePoint, or the Microsoft 365 Agents Toolkit</li><li>Built by employees, your organization, Microsoft, or Microsoft partners</li></ul><p>This release also enhanced the <i>Adoption </i>tab of the <i>Copilot Dashboard</i>, allowing users to view agent insights directly and access the <i>Agent Dashboard</i> for deeper analysis.</p><p><b><b>When this will happen:</b></b></p><ul><li><b>Public Preview (Worldwide):</b> Begins rolling out in early February 2026 (previously January), expected to complete by January 15, 2027 (previously mid-February 2026).</li><li><b>General Availability (Worldwide):</b> This feature will not move to general availability (previously February 2026). The preview ends on January 15, 2027.</li></ul><p><b><b>How this affects your organization:</b></b></p><p><b>Who is affected:</b></p><ul><li>Leaders, delegates, adoption specialists, and administrators using Microsoft Viva Insights</li><li>Tenants with at least 50 Microsoft 365 Copilot licenses assigned</li></ul><p><b>What will happen:</b></p><ul><li>A new <i>Agent Dashboard</i> will be available in Viva Insights under <i>Copilot Analytics</i></li><li>Users will find:<ul><li>Key adoption metrics with historical trends (up to 6 months):<ul><li>Number of active agents</li><li>Number of active agent users</li><li>Number of agent responses</li><li>Copilot credits used</li><li>Number of users using Copilot credits</li><li>Percentage of Copilot users using agents</li></ul></li><li>Screenshot 1: <i>Key adoption metrics with historical trends, including active agents, active users, agent responses, and Copilot credit usage.</i></li><li><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2025/10/18957-1-hero-cards.png\" alt=\"user settings\"></li><li>Monthly and weekly user retention trends, with comparison across groups</li></ul></li><li>Screenshot 2: <i>Monthly and weekly user retention trends, with comparison across groups.</i><ul><li><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2025/10/18957-2-returning-users-l2-page-2.png\" alt=\"user settings\">Top agents based on the following, with the ability to dive deeper into specific agents:<ul><li>Active user count</li><li>Agent responses</li><li>Copilot credits consumed</li></ul></li><li>Screenshot 3: <i>Agent highlights along with a table of top agents, each with active usage metrics and the ability to dive deeper.</i></li><li><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2025/10/18957-agent-highlights.png\" alt=\"user settings\"></li><li></li><li>Screenshot 4: <i>Individual agent deep dive page with key adoption metrics and trends over time</i>.</li><li><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2025/10/18957-l2-agent-page.png\" alt=\"user settings\"></li></ul></li><li>Minimum group size threshold must be met for agent activity insights.</li><li>Learn more: <a href=\"https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings#minimum-group-size\" rel=\"noopener noreferrer\" target=\"_blank\">Configure manager settings</a></li><li>The Adoption tab of the Copilot Dashboard will also include:<ul><li>Contextual insights on how Copilot users are leveraging agents and credits</li><li>Direct entry points to the Agent Dashboard</li></ul></li><li>Screenshot 5:<i> Entry points to the Agent Dashboard from the Copilot Dashboard Adoption tab, including agent usage and Copilot credit usage insights.</i></li><li><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2025/10/18957-5-entry-points.png\" alt=\"user settings\"></li><li><b><b>What you can do to prepare:</b></b><ul><li>Review your use of the Copilot Agent Dashboard and download data before the preview ends on January 15, 2027.</li><li>Manage access to the <i>Agent Dashboard</i> using VFAM controls at user, group, and tenant levels (nested under Viva Insights Web app VFAM controls)</li><li>Consider reviewing with your works council</li><li>Update training and documentation as needed</li><li>Additional details will be available on MS Learn once this functionality is released, in a separate <i>Agent Dashboard section</i>: <a href=\"https://learn.microsoft.com/en-us/viva/insights/copilot-analytics-introduction\" rel=\"noopener noreferrer\" target=\"_blank\">Copilot Analytics introduction</a></li></ul></li><li></li><li><b><b>Compliance considerations:</b></b></li><li>No compliance considerations identified, review as appropriate for your organization.</li><li></li><li></li></ul>",
+      "ContentType": "html"
+    },
+    "Category": "planForChange",
+    "Details": [
+      {
+        "Name": "Summary",
+        "Value": "The Microsoft Viva Copilot Agent Dashboard preview ends January 15, 2027, and will not reach general availability. After this date, the dashboard and its export features will be unavailable. Users should export data before then. Agent reporting continues via the Agent 365 Dashboard in Viva Insights."
+      }
+    ],
+    "EndDateTime": "2027-02-15T07:00:00Z",
+    "HasAttachments": false,
+    "Id": "MC1166852",
+    "IsMajorChange": true,
+    "LastModifiedDateTime": "2026-12-11T21:35:26.897Z",
+    "Services": [
+      "Microsoft Viva"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2025-10-06T23:01:28Z",
+    "Tags": [
+      "Updated message",
+      "New feature",
+      "Admin impact"
+    ],
+    "Title": "Microsoft Viva Copilot Analytics launches new agent dashboard",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": null,
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
+      "Content": "<p>Updated December 11, 2026: We will not be moving this feature to general availability. Export of Copilot agent data from the Copilot Agent Dashboard will remain in preview until the Copilot Agent Dashboard preview ends on January 15, 2027. After this date, this export will no longer be available. To keep historical data, export it before January 15, 2027. Agent 365 export remains available in the Agent 365 Dashboard.&nbsp;</p><p><b><b>Introduction</b></b></p><p>We are ending the Copilot Agent Dashboard preview and its associated export capabilities. This means that you will <b>not have access</b> to the following dashboard after January 15, 2027:&nbsp;</p><p>To support deeper analysis of Copilot agent adoption and usage across your organization, Microsoft planned to introduce a <b>new export capability</b> in the <i>Agent Dashboard</i>. This feature was going to allow eligible users to download <b>de‑identified Copilot agent usage data</b> for analysis, helping organizations track adoption trends, optimize licensing, and support AI transformation strategies, while maintaining existing privacy and access controls. User identifiers are removed from the output.</p><p>This feature will require at least<b> 50 Microsoft 365 Copilot licenses</b> and will apply to the <b>Viva Insights web app</b>.</p><p>This message is related to Roadmap ID <a href=\"https://www.microsoft.com/microsoft-365/roadmap?searchterms=560538\" rel=\"noopener noreferrer\" target=\"_blank\">560538</a>.&nbsp;</p><p><b><b>When this will happen</b></b></p><ul><li><b>Public Preview: </b>We will begin rolling out in<b> late May 2026 </b>and will complete on <b>January 15, 2027</b> (previously June 2026).</li><li><b>General Availability (Worldwide): </b>This feature will not move to general availability. The preview ends on January 15, 2027.</li></ul><p><b><b>How this affects your organization</b></b></p><p><i>Who is affected</i></p><ul><li><b>Agent Dashboard users with full company‑level data access</b>, including:<ul><li>Senior leaders (as identified in <i><a href=\"https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard#using-entra-id-data\" rel=\"noopener noreferrer\" target=\"_blank\">Microsoft Entra ID</a></i>)</li><li>Admin‑assigned company‑level users</li><li>Delegates with company‑level access</li><li>Global analysts and admins</li></ul></li></ul><p><b><i>Note: </i></b><i>Group managers with data access limited to their own teams will not have access to this feature.</i></p><p><i>What will happen</i></p><ul><li>Eligible users will be able to export <b>de‑identified, user‑level Copilot agent metrics and agent attributes </b>aggregated by user and week, for up to the <b>past six months</b>. User identifiers are removed from the output.</li><li>The <b>export will include multiple data tables</b>, such as:<ul><li><b>Copilot agent metadata</b>including agent name, creator type, and publishing source</li><li><b>Copilot agent usage metrics</b>, including the number of responses generated</li><li><b>Copilot agent credit usage and user retention metrics</b></li><li><b>People metadata</b>, including organization and function type</li></ul></li><li><b>By default, this feature will be ON for all eligible users.</b></li><li>Admins will be able to <b>manage or disable the feature at the tenant or group level at any time using Viva Feature Access Management (VFAM):</b><ul><li>Module: Viva Insights</li><li>Feature: Agent Metrics Export</li></ul></li><li>There will be <b>no impact to user workflows</b> unless the feature is accessed by eligible users.</li></ul><p><i>Screenshot - View of the Agent Dashboard:</i></p><p>&nbsp;<img src=\"https://cxcs.microsoft.net/static/public/messagecenter/neutral/c74bd62d-26f7-4246-8557-9f6ab6f566d0/5e19d5959e94d0dcbb0385a2f532d9c558af8c11.png\" alt=\"user settings\"></p><p><b><b>What you can do to prepare</b></b></p><ul><li>Review your use of the Copilot Agent Dashboard and download data before the preview ends on January 15, 2027.</li><li><b>No action is required </b>to enable this feature.</li><li>If you do not want this feature enabled by default, you <b>can disable it at the tenant or group level</b> using <b>Viva Feature Access Management (VFAM)</b>.</li><li>Review which users have full company‑level access to the Agent Dashboard.</li><li>Communicate the upcoming change to eligible users so they understand the new export capability and its intended use.</li></ul><p><b>Learn more:</b></p><ul><li><a href=\"https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard\" rel=\"noopener noreferrer\" target=\"_blank\">Connect to the Agent Dashboard | Viva Insights | Microsoft Viva | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/viva/insights/org-team-insights/delegate-access\" rel=\"noopener noreferrer\" target=\"_blank\">Delegate access to the Copilot Dashboard, Agent Dashboard, and Copilot insights | Viva Insights | Microsoft Viva | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard\" rel=\"noopener noreferrer\" target=\"_blank\">Manage settings for the Microsoft Copilot Dashboard, Agent Dashboard, and Viva Insights web app | Viva Insights | Microsoft Viva | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard#using-entra-id-data\" rel=\"noopener noreferrer\" target=\"_blank\">Using Entra ID data - Connect to the Microsoft Copilot Dashboard for Microsoft 365 customers | Viva Insights | Microsoft Viva | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/viva/feature-access-management#viva-features-management\" rel=\"noopener noreferrer\" target=\"_blank\">Viva features management - Control access to features in Microsoft 365 | Microsoft Viva | Microsoft Learn</a></li></ul><p><b><b>Compliance considerations</b></b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
+      "ContentType": "html"
+    },
+    "Category": "planForChange",
+    "Details": [
+      {
+        "Name": "Summary",
+        "Value": "The Microsoft Viva Copilot Agent Dashboard export feature remains in preview until January 15, 2027, after which it will be discontinued and not move to general availability. Eligible users should export historical de-identified agent data before this date. The Agent 365 export remains available."
+      }
+    ],
+    "EndDateTime": "2027-02-15T07:00:00Z",
+    "HasAttachments": false,
+    "Id": "MC1288531",
+    "IsMajorChange": true,
+    "LastModifiedDateTime": "2026-12-11T21:34:30.9Z",
+    "Services": [
+      "Microsoft Viva"
+    ],
+    "Severity": "normal",
+    "StartDateTime": "2026-04-22T22:34:09Z",
+    "Tags": [
+      "Updated message",
+      "New feature",
+      "User impact",
+      "Admin impact"
+    ],
+    "Title": "Microsoft Viva - Copilot Analytics: Export agent data from the Agent Dashboard",
+    "ViewPoint": {
+      "IsArchived": null,
+      "IsFavorited": null,
+      "IsRead": null
+    },
+    "Source": "messageCenter",
+    "AdditionalProperties": {}
+  },
+  {
+    "ActionRequiredByDateTime": null,
+    "Attachments": null,
+    "AttachmentsArchive": null,
+    "Body": {
       "Content": "<p>Updated December 11, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b><b>Introduction</b></b></p><p>We’re introducing the <b>Advanced Review Set Explorer </b>(public preview) for review sets in <i>Microsoft Purview eDiscovery (Premium)</i>.</p><p>eDiscovery has long supported Keyword Query Language (KeyQL) because it provides a familiar, approachable, and powerful way to search and filter content—while working consistently across both search and review experiences. For many users and workflows, KeyQL remains the recommended and most efficient way to build queries.</p><p>At the same time, we understand that power users and advanced reviewers often need greater flexibility to slice, aggregate, and analyze review set data in more sophisticated ways. To meet this need, we’re adding a Kusto Query Language (KQL)–based experience to review sets through the Advanced Review Set Explorer.</p><p>With this update, reviewers will have two query options:</p><ul><li>KeyQL, for familiar, streamlined search and filtering experiences</li><li>KQL, for advanced data exploration, aggregation, transformation, and visualization within a review set</li></ul><p>The new Advanced review set explorer's key capabilities include:</p><ul><li>Run advanced review set explorer using Kusto Query Language (KQL)</li><li>Apply complex filters, aggregations, and transformations</li><li>Visualize results with bar, column, and pie charts</li><li>Query across more than 100 metadata properties</li><li>Identify trends, detect patterns, and analyze data distribution</li></ul><p>This message is associated with Microsoft 365 Roadmap ID <a href=\"https://www.microsoft.com/microsoft-365/roadmap?filters=&amp;searchterms=484086\" rel=\"noopener noreferrer\" target=\"_blank\">484086</a>.</p><p><b><b>When this will happen</b></b></p><ul><li><b>Public Preview (Worldwide, excluding government clouds):</b> We will start rolling out in <b>February 2026</b> and expect to complete in <b>February 2026</b>.</li><li><b>General Availability (Worldwide, GCC, GCCH, and DoD):</b> We will start rolling out in <b>early July 2027</b> (previously<b> </b>late December 2026)<b> </b>and expect to complete in<b> late July 2027</b> (previously late December 2026).</li></ul><p><b><b>How this affects your organization</b></b></p><p><i>Who is affected:</i> Organizations using Microsoft Purview eDiscovery (Premium).</p><p><i>What will happen:</i></p><ul><li>A new Advanced Review Set Explorer will be available in review sets.</li><li>The feature is <b>enabled by default</b>.</li><li>Users with eDiscovery review permissions can run KQL queries.</li><li>Users can continue using existing KeyQL‑based searching within review set without change.</li><li>No existing queries or workflows are modified.</li><li>Existing admin policies and permissions are unchanged.</li></ul><p><b><b>What you can do to prepare</b></b></p><ul><li>Inform eDiscovery teams that both KeyQL and KQL are supported, and users can choose the option that best fits their needs.</li><li>Consider providing KQL training or reference materials.</li><li>Update internal documentation or workflows as needed.</li><li>Inform eDiscovery teams about this new capability.</li><li>Review Microsoft Learn content on eDiscovery solutions.</li></ul><p><b>Learn more:&nbsp;</b></p><ul><li><a href=\"https://learn.microsoft.com/kusto/query/?view=microsoft-fabric&amp;toc=%2Fazure%2Fsentinel%2FTOC.json&amp;bc=%2Fazure%2Fsentinel%2Fbreadcrumb%2Ftoc.json\" rel=\"noopener noreferrer\" target=\"_blank\">Kusto Query Language overview | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/purview/edisc\" rel=\"noopener noreferrer\" target=\"_blank\">Learn about eDiscovery | Microsoft Purview | Microsoft Learn</a></li></ul><p><b><b>Compliance considerations</b></b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
       "ContentType": "html"
     },
@@ -642,53 +880,6 @@
     "AdditionalProperties": {}
   },
   {
-    "ActionRequiredByDateTime": null,
-    "Attachments": null,
-    "AttachmentsArchive": null,
-    "Body": {
-      "Content": "<p>Updated December 9, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b>What and Why:</b></p><p>Microsoft Teams is updating how administrators and meeting organizers configure AI for Teams meetings. The existing Copilot meeting policy is being replaced by two more specific policies:</p><ul><li><b>MeetingAI</b> - controls whether Copilot, Facilitator, Intelligent Recap, and other AI features are available in meetings.</li><li><b>TranscriptionWithMeetingAI</b> - controls whether transcription starts automatically when meeting AI is turned on.</li></ul><p>This gives administrators clearer, more predictable control over whether AI is available and whether it requires (or works without) transcription, including the ability to enforce Copilot off. Organizers also gain more visibility into, and in some cases control over, these settings directly from the meeting options.</p><p>Meeting options are also being updated to make AI controls easier to understand and to provide more granular control over who can enable, manage, and use AI capabilities, including a new who can manage option that replaces the existing Allow Copilot and Facilitator meeting option:</p><ul><li><b>Who can manage AI</b> - replaces the existing Allow Copilot and Facilitator option and determines who can turn Copilot and other AI features on or off during a meeting. If an admin turns Meeting AI off, this option is set to No one.</li><li><b>Who can use AI</b> - provides more granular control over which meeting participants can use Copilot and other AI capabilities.</li><li><b>Start Transcription with AI</b> - lets organizers choose whether transcription starts with AI. Administrators can also control this option through Teams admin center.</li><li><b>Intelligent Recap controls</b> - lets organizers decide whether an Intelligent Recap is created when Copilot is turned on, including for meetings where a transcript is not created.</li></ul><p></p><p><b>Rollout Schedule:</b></p><p>Public Preview (Worldwide): We will begin rolling out in mid-January 2027 (previously early December 2026) and expect to complete by end of January 2027 (previously mid-December 2026).</p><p>General Availability (Worldwide): We will begin rolling out in mid-January 2027 (previously early January) and expect to complete by end of January 2027 (previously mid-January).</p><p></p><p><b>Impact on Your Organization:</b></p><p>Today, the Copilot policy combines whether AI is available in a meeting with whether a saved transcript is required. After this update, these behaviors are represented by two separate settings:</p><ul><li>Allow AI in meetings: On / Off, but organizers can change / Off, and organizers cannot change</li><li>Start transcription when AI is turned on: On, but organizers can change / On, and organizers cannot change / Off</li></ul><p>To keep the experience predictable and avoid invalid combinations: if MeetingAI is set to enforced off, transcription will also be turned off; if transcription is then turned back on, MeetingAI will no longer be enforced off.</p><p>In PowerShell, administrators will use <code>MeetingAI</code> and <code>TranscriptionWithMeetingAI</code> instead of the existing Copilot policy. Once the new controls are enabled, the Copilot policy can no longer be updated directly - attempts will return guidance to use the new policies.</p><p>What happens to existing configurations: Microsoft will perform a one-time update mapping each existing Copilot value to the corresponding <code>MeetingAI</code> and <code>TranscriptionWithMeetingAI</code> values, preserving the current effective behavior for your organization. Administrators do not need to recreate their policies. Examples include:</p><table style=\"border: 1px solid #000;\"><tbody><tr><td data-row=\"row-mvv7lqqs-7\"><b>Existing configuration</b></td><td data-row=\"row-mvv7lqqs-7\"><b>MeetingAI</b></td><td data-row=\"row-mvv7lqqs-7\"><b>TranscriptionWithMeetingAI</b></td></tr><tr><td data-row=\"row-mvv7lqqs-8\">Copilot is on and uses a saved transcript by default</td><td data-row=\"row-mvv7lqqs-8\">On</td><td data-row=\"row-mvv7lqqs-8\">On, but organizers can change</td></tr><tr><td data-row=\"row-mvv7lqqs-9\">Copilot is on and a saved transcript is required</td><td data-row=\"row-mvv7lqqs-9\">On</td><td data-row=\"row-mvv7lqqs-9\">On, and organizers cannot change</td></tr><tr><td data-row=\"row-mvv7lqqs-10\">Copilot is available without transcription</td><td data-row=\"row-mvv7lqqs-10\">On</td><td data-row=\"row-mvv7lqqs-10\">Off</td></tr><tr><td data-row=\"row-mvv7lqqs-11\">Copilot is off, but organizers can enable it</td><td data-row=\"row-mvv7lqqs-11\">Off, but organizers can change</td><td data-row=\"row-mvv7lqqs-11\">Based on the existing transcription configuration</td></tr><tr><td data-row=\"row-mvv7lqqs-12\">Copilot is enforced off</td><td data-row=\"row-mvv7lqqs-12\">Off, and organizers cannot change</td><td data-row=\"row-mvv7lqqs-12\">Off</td></tr></tbody></table><p>The <code>Transcription</code> policy remains available and continues to control whether transcription is allowed. The new <code>TranscriptionWithMeetingAI</code> policy controls whether transcription starts when meeting AI is turned on.</p><p>The new settings will appear in the Teams admin center meeting policy under <b>Recording and transcription</b> and <b>Copilot and other AI:</b></p><p><i>Screenshot 1 - Teams Admin Center: Meeting Policies</i></p><p><img src=\"\nhttps://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/11/22279-1.png\" width=\"400\"></p><p><i>Screenshot 2 - Meeting options: Recording &amp; Transcription&nbsp;</i></p><p><img src=\"\nhttps://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/11/22279-2.png\" width=\"400\"></p><p><i>Screenshot 3 - Meeting options: Copilot and other AI</i></p><p><img src=\"\nhttps://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/11/22279-3.png\" width=\"400\"></p><p><i>Screenshot 4 - Teams Admin Center: Meeting Templates</i></p><p><img src=\"\nhttps://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/11/22279-4.png\" width=\"400\"></p><p>These screenshots show the new <b>Start transcription when AI is turned on</b> control and <b>Allow AI in all meetings</b> control, including the Teams Admin Center options administrators can use to set defaults or prevent organizers from changing the configured behavior.</p><p></p><p><b>Action Required/Recommendations:</b></p><p>No admin action is required to migrate existing configurations. Before rollout, we recommend admins:</p><ul><li>Review any automation or scripts that read or update the Copilot meeting policy, and update them to use MeetingAI and TranscriptionWithMeetingAI.</li><li>Review custom tooling, runbooks, or documentation referencing the Copilot policy.</li><li>Inform Teams administrators that existing behavior will now be represented by two settings in Teams admin center.</li><li>Confirm the mapped configuration reflects intended behavior once the new controls are available.</li></ul><p>If you do not use PowerShell or custom automation to manage Teams meeting policies, no action is required. Existing configurations will be mapped automatically.</p><p></p><p><b>Compliance considerations:</b></p><p>This change affects administrative controls over AI and transcription availability in meetings but does not alter how existing customer data is processed or stored. Review AI and transcription governance policies for your organization as appropriate.</p>",
-      "ContentType": "html"
-    },
-    "Category": "planForChange",
-    "Details": [
-      {
-        "Name": "RoadmapIds",
-        "Value": "577399"
-      },
-      {
-        "Name": "Summary",
-        "Value": "Microsoft Teams is replacing the Copilot meeting policy with two new policies—MeetingAI and TranscriptionWithMeetingAI—to provide clearer, more granular control over AI features and transcription in meetings. Rollout begins mid-January 2027, with automatic migration of existing settings and no required admin action unless using custom automation."
-      },
-      {
-        "Name": "Platforms",
-        "Value": "Android, Desktop, iOS, Mac, Web"
-      }
-    ],
-    "EndDateTime": "2027-03-01T08:00:00Z",
-    "HasAttachments": false,
-    "Id": "MC1532253",
-    "IsMajorChange": false,
-    "LastModifiedDateTime": "2026-12-09T17:19:25.48Z",
-    "Services": [
-      "Microsoft Teams"
-    ],
-    "Severity": "normal",
-    "StartDateTime": "2026-10-30T22:07:08Z",
-    "Tags": [
-      "Updated message",
-      "Feature update",
-      "Admin impact"
-    ],
-    "Title": "Enhanced Copilot and AI controls for meetings",
-    "ViewPoint": {
-      "IsArchived": null,
-      "IsFavorited": null,
-      "IsRead": null
-    },
-    "Source": "messageCenter",
-    "AdditionalProperties": {}
-  },
-  {
     "ActionRequiredByDateTime": "2026-12-09T08:00:00Z",
     "Attachments": null,
     "AttachmentsArchive": null,
@@ -904,7 +1095,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1584666\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1798948Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1584666\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.179895Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1584666\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1798952Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1584666\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499624Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1584666\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499625Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1584666\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499626Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -1082,7 +1273,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1506734\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800911Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1506734\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800913Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1506734\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800914Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1506734\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500846Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1506734\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500847Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1506734\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500847Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -1239,54 +1430,6 @@
       "Admin impact"
     ],
     "Title": "Microsoft Defender: Similar cases comes to the unified security operations platform",
-    "ViewPoint": {
-      "IsArchived": null,
-      "IsFavorited": null,
-      "IsRead": null
-    },
-    "Source": "messageCenter",
-    "AdditionalProperties": {}
-  },
-  {
-    "ActionRequiredByDateTime": null,
-    "Attachments": null,
-    "AttachmentsArchive": null,
-    "Body": {
-      "Content": "<p>Updated December 8, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b><b>Introduction</b></b></p><p>To support deeper analysis of Copilot agent adoption and usage across your organization, Microsoft will introduce a <b>new export capability</b> in the <i>Agent Dashboard</i>. This feature will allow eligible users to download <b>de‑identified Copilot agent usage data</b> for analysis, helping organizations track adoption trends, optimize licensing, and support AI transformation strategies, while maintaining existing privacy and access controls. User identifiers are removed from the output.</p><p>This feature will require at least<b> 50 Microsoft 365 Copilot licenses</b> and will apply to the <b>Viva Insights web app</b>.</p><p>This message is related to Roadmap ID <a href=\"https://www.microsoft.com/microsoft-365/roadmap?searchterms=560538\" rel=\"noopener noreferrer\" target=\"_blank\">560538</a>.&nbsp;</p><p><b><b>When this will happen</b></b></p><ul><li><b>Public Preview: </b>We will begin rolling out in<b> late May 2026 </b>and expect to complete rollout by<b> early June 2026</b>.</li><li><b>General Availability (Worldwide): </b>We will begin rolling out in<b> mid-November 2026</b> (previously late October) and expect to complete rollout by <b>end of December 2026</b> (previously end of November).</li></ul><p><b><b>How this affects your organization</b></b></p><p><i>Who is affected</i></p><ul><li><b>Agent Dashboard users with full company‑level data access</b>, including:<ul><li>Senior leaders (as identified in <i><a href=\"https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard#using-entra-id-data\" rel=\"noopener noreferrer\" target=\"_blank\">Microsoft Entra ID</a></i>)</li><li>Admin‑assigned company‑level users</li><li>Delegates with company‑level access</li><li>Global analysts and admins</li></ul></li></ul><p><b><i>Note: </i></b><i>Group managers with data access limited to their own teams will not have access to this feature.</i></p><p><i>What will happen</i></p><ul><li>Eligible users will be able to export <b>de‑identified, user‑level Copilot agent metrics and agent attributes </b>aggregated by user and week, for up to the <b>past six months</b>. User identifiers are removed from the output.</li><li>The <b>export will include multiple data tables</b>, such as:<ul><li><b>Copilot agent metadata</b>including agent name, creator type, and publishing source</li><li><b>Copilot agent usage metrics</b>, including the number of responses generated</li><li><b>Copilot agent credit usage and user retention metrics</b></li><li><b>People metadata</b>, including organization and function type</li></ul></li><li><b>By default, this feature will be ON for all eligible users.</b></li><li>Admins will be able to <b>manage or disable the feature at the tenant or group level at any time using Viva Feature Access Management (VFAM):</b><ul><li>Module: Viva Insights</li><li>Feature: Agent Metrics Export</li></ul></li><li>There will be <b>no impact to user workflows</b> unless the feature is accessed by eligible users.</li></ul><p><i>Screenshot - View of the Agent Dashboard:</i></p><p>&nbsp;<img src=\"https://cxcs.microsoft.net/static/public/messagecenter/neutral/c74bd62d-26f7-4246-8557-9f6ab6f566d0/5e19d5959e94d0dcbb0385a2f532d9c558af8c11.png\" alt=\"user settings\"></p><p><b><b>What you can do to prepare</b></b></p><ul><li><b>No action is required </b>to enable this feature.</li><li>If you do not want this feature enabled by default, you <b>can disable it at the tenant or group level</b> using <b>Viva Feature Access Management (VFAM)</b>.</li><li>Review which users have full company‑level access to the Agent Dashboard.</li><li>Communicate the upcoming change to eligible users so they understand the new export capability and its intended use.</li></ul><p><b>Learn more:</b></p><ul><li><a href=\"https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard\" rel=\"noopener noreferrer\" target=\"_blank\">Connect to the Agent Dashboard | Viva Insights | Microsoft Viva | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/viva/insights/org-team-insights/delegate-access\" rel=\"noopener noreferrer\" target=\"_blank\">Delegate access to the Copilot Dashboard, Agent Dashboard, and Copilot insights | Viva Insights | Microsoft Viva | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard\" rel=\"noopener noreferrer\" target=\"_blank\">Manage settings for the Microsoft Copilot Dashboard, Agent Dashboard, and Viva Insights web app | Viva Insights | Microsoft Viva | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard#using-entra-id-data\" rel=\"noopener noreferrer\" target=\"_blank\">Using Entra ID data - Connect to the Microsoft Copilot Dashboard for Microsoft 365 customers | Viva Insights | Microsoft Viva | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/viva/feature-access-management#viva-features-management\" rel=\"noopener noreferrer\" target=\"_blank\">Viva features management - Control access to features in Microsoft 365 | Microsoft Viva | Microsoft Learn</a></li></ul><p><b><b>Compliance considerations</b></b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
-      "ContentType": "html"
-    },
-    "Category": "planForChange",
-    "Details": [
-      {
-        "Name": "RoadmapIds",
-        "Value": "560538"
-      },
-      {
-        "Name": "Summary",
-        "Value": "Microsoft Viva will add an export feature in the Agent Dashboard for eligible users with 50+ Copilot licenses to download de-identified agent usage data for up to six months. Rollout starts late May 2026 (preview) and mid-November 2026 (general availability). Admins can manage or disable this feature."
-      },
-      {
-        "Name": "Platforms",
-        "Value": "Web"
-      }
-    ],
-    "EndDateTime": "2027-02-01T07:00:00Z",
-    "HasAttachments": false,
-    "Id": "MC1288531",
-    "IsMajorChange": true,
-    "LastModifiedDateTime": "2026-12-08T17:48:50.523Z",
-    "Services": [
-      "Microsoft Viva"
-    ],
-    "Severity": "normal",
-    "StartDateTime": "2026-04-22T22:34:09Z",
-    "Tags": [
-      "Updated message",
-      "New feature",
-      "User impact",
-      "Admin impact"
-    ],
-    "Title": "Microsoft Viva - Copilot Analytics: Export agent data from the Agent Dashboard",
     "ViewPoint": {
       "IsArchived": null,
       "IsFavorited": null,
@@ -1837,7 +1980,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799016Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.179902Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799021Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799023Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799024Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499665Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499666Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499666Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499667Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1519866\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499668Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -2047,7 +2190,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1442614\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800847Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1442614\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.180085Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1442614\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500802Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1442614\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500803Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -2550,7 +2693,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1577158\",\"Platform\":\"Android\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801578Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1577158\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-11T21:08:20.180158Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1577158\",\"Platform\":\"Android\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501269Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1577158\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-12T00:24:05.450127Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
       },
       {
         "Name": "Summary",
@@ -3297,7 +3440,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800415Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800417Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.180042Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800422Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500543Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500544Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500544Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1484013\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500545Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -3349,7 +3492,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801058Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.180106Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801061Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801063Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500938Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500939Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500939Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1485056\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.450094Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -3400,7 +3543,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1523090\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799613Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1523090\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799614Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1523090\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500029Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1523090\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.450003Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -3669,7 +3812,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1574658\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801839Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1574658\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801841Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1574658\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801844Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1574658\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501441Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1574658\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501442Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1574658\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501443Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -3852,7 +3995,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801628Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.180163Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801633Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801635Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501299Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.45013Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501302Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562278\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501302Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -4039,7 +4182,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1455014\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800672Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1455014\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800676Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1455014\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500697Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1455014\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500698Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -5293,7 +5436,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1562279\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801986Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562279\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801988Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562279\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801989Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1562279\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501531Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562279\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501532Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1562279\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501533Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -5459,7 +5602,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1559642\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1798682Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1559642\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1798684Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1559642\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1798686Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1559642\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499467Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1559642\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499469Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1559642\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499471Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -6942,7 +7085,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1443517\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801435Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443517\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801437Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443517\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801438Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1443517\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501179Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443517\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.450118Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443517\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501181Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -7034,7 +7177,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1530615\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800975Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530615\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800977Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530615\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800978Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1530615\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500884Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530615\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500885Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530615\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500886Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -7082,7 +7225,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799301Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799302Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799304Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799306Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799309Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799312Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499837Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499838Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499839Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499841Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499842Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1509787\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499843Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -7397,7 +7540,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1556098\",\"Platform\":\"IOS\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801522Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1556098\",\"Platform\":\"All\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801524Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1556098\",\"Platform\":\"IOS\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501234Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1556098\",\"Platform\":\"All\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501236Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -7846,7 +7989,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1552392\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800265Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1552392\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800267Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1552392\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500445Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1552392\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500446Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -7940,7 +8083,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1552390\",\"Platform\":\"IOS\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799748Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1552390\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-11T21:08:20.179975Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1552390\",\"Platform\":\"IOS\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500112Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1552390\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500126Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
       },
       {
         "Name": "Summary",
@@ -8273,7 +8416,7 @@
     "Details": [
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1530611\",\"Platform\":\"Desktop\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800092Z\",\"LatestRing\":\"DeferredRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530611\",\"Platform\":\"Web\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800094Z\",\"LatestRing\":\"DeferredRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530611\",\"Platform\":\"All\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800096Z\",\"LatestRing\":\"DeferredRelease\",\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1530611\",\"Platform\":\"Desktop\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500336Z\",\"LatestRing\":\"DeferredRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530611\",\"Platform\":\"Web\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500337Z\",\"LatestRing\":\"DeferredRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530611\",\"Platform\":\"All\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500338Z\",\"LatestRing\":\"DeferredRelease\",\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -8369,7 +8512,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1465768\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799482Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1465768\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799484Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1465768\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799486Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1465768\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499948Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1465768\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499949Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1465768\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.449995Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -9498,7 +9641,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1540349\",\"Platform\":\"Android\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799564Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1540349\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799566Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1540349\",\"Platform\":\"Android\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499998Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1540349\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499999Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
       },
       {
         "Name": "Summary",
@@ -10232,7 +10375,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799814Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799815Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799817Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799819Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799821Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799824Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500156Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500158Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500159Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500159Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.450016Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1470410\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500163Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -10284,7 +10427,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1467357\",\"Platform\":\"IOS\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801369Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1467357\",\"Platform\":\"All\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-11T21:08:20.180137Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1467357\",\"Platform\":\"IOS\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501132Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1467357\",\"Platform\":\"All\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501133Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -10384,7 +10527,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1447682\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1798796Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1447682\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1798798Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1447682\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1798799Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1447682\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499532Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1447682\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499533Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1447682\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499534Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -10436,7 +10579,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801724Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801726Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801727Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801729Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801731Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501364Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501364Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501365Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501366Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1443518\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501367Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -10488,7 +10631,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1466307\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799234Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1466307\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799236Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1466307\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799238Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1466307\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499797Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1466307\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499799Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1466307\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499799Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -10540,7 +10683,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1317836\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801238Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1317836\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.180124Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1317836\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801242Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1317836\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501048Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1317836\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501049Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1317836\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.450105Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -10592,7 +10735,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1330891\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800162Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1330891\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800164Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1330891\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800165Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1330891\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.450038Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1330891\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500381Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1330891\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500382Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -10644,7 +10787,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1323270\",\"Platform\":\"Desktop\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799677Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1323270\",\"Platform\":\"Mac\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799678Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1323270\",\"Platform\":\"All\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-11T21:08:20.179968Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1323270\",\"Platform\":\"Desktop\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500068Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1323270\",\"Platform\":\"Mac\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500069Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1323270\",\"Platform\":\"All\",\"Status\":\"Launched\",\"LastUpdateTime\":\"2026-12-12T00:24:05.450007Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -11106,7 +11249,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1536056\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801156Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1536056\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801157Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1536056\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801159Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1536056\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501002Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1536056\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501003Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1536056\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501004Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -11908,7 +12051,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1530613\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800586Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530613\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800587Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530613\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800589Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1530613\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500646Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530613\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500647Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1530613\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500648Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -12398,46 +12541,6 @@
     "Attachments": null,
     "AttachmentsArchive": null,
     "Body": {
-      "Content": "<p>Updated October 27, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b><b>What and why</b></b></p><p>Microsoft Entra will soon recognize Windows Hello for Business (WHfB) and macOS Platform Single Sign-On (PSSO) as standalone multifactor authentication (MFA) factors in supported authentication scenarios.</p><p>Today, WHfB and macOS PSSO can satisfy MFA requirements during primary sign-in, but users may still be required to register and use an additional passkey or authentication method for certain step-up authentication prompts, Authentication Strength policies, and sign-in frequency checks.</p><p>After this rollout, users who authenticate with WHfB or macOS PSSO will be able to satisfy supported MFA requirements without registering an additional passkey. This change helps organizations expand the use of phishing-resistant authentication methods and reduce reliance on less secure authentication methods. As part of this change, a user's WHfB and macOS PSSO credentials will be displayed in My Security Info as auto-registered passkeys.</p><p><b><b>Rollout schedule</b></b></p><ul><li><b>General Availability (Worldwide, GCC):</b> Beginning in <b>early November 2026</b> (previously early October) and expected to complete in <b>late December 2026</b> (previously mid-December)</li></ul><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>Organizations using Microsoft Entra ID</li><li>Users who authenticate with Windows Hello for Business</li><li>Users who authenticate with macOS Platform SSO</li><li>Organizations using Conditional Access Authentication Strength policies</li></ul><p><i>Platforms and services</i></p><ul><li>Microsoft Entra ID</li><li>Windows Hello for Business</li><li>macOS Platform SSO</li><li>Conditional Access</li><li>Authentication Strength policies</li></ul><p><i>What will happen</i></p><p>After rollout:</p><ul><li>Users signing in with WHfB or macOS PSSO can complete supported MFA challenges without requiring a separate passkey.</li><li>WHfB and macOS PSSO will satisfy supported MFA requirements for step-up authentication scenarios.</li><li>WHfB and macOS PSSO can be used during 2FA to satisfy supported Authentication Strength policy requirements.</li><li>WHfB and macOS PSSO can be used during 2FA to satisfy supported sign-in frequency challenge requirements.</li><li>Users whose only MFA method is WHfB or macOS PSSO will be considered MFA-capable.</li><li>Users who sign in with only a password will no longer be automatically prompted to register an additional MFA method if WHfB or macOS PSSO is their only registered MFA credential.</li><li>Users with WHfB or macOS PSSO credentials, will be able to see them listed in My Security Info as auto-registered passkeys.</li></ul><p><b><b>Action required and recommendations</b></b></p><p>No configuration changes are required.</p><p>We recommend reviewing user onboarding and MFA registration processes before rollout. Because WHfB and macOS PSSO credentials are device-bound, users may not be able to complete MFA challenges from devices where those credentials are not available.</p><p>Recommended actions:</p><ul><li>Update onboarding guidance to ensure users register at least one portable MFA method.</li><li>Consider requiring users to register a synced passkey or Microsoft Authenticator passkey in addition to WHfB or macOS PSSO.</li><li>Review custom Authentication Strength policies to confirm WHfB and macOS PSSO are allowed where appropriate.</li><li>Update user documentation because users with only WHfB or macOS PSSO registered will no longer be automatically guided to register an additional MFA method.</li></ul><p><b>Learn more </b>(To be updated closer to GA rollout.)</p><ul><li><a href=\"https://learn.microsoft.com/windows/security/identity-protection/hello-for-business/deploy/\" rel=\"noopener noreferrer\" target=\"_blank\">Plan a Windows Hello for Business deployment | Security | Windows | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/windows/security/identity-protection/hello-for-business/deploy/prepare-users\" rel=\"noopener noreferrer\" target=\"_blank\">Prepare users to provision and use Windows Hello for Business | Security | Windows | Microsoft Learn</a></li></ul><p><b><b>Compliance considerations</b></b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
-      "ContentType": "html"
-    },
-    "Category": "planForChange",
-    "Details": [
-      {
-        "Name": "Summary",
-        "Value": "Microsoft Entra will recognize Windows Hello for Business and macOS Platform SSO as standalone MFA factors starting early November 2026, allowing users to satisfy MFA without additional passkeys. No configuration changes are needed, but organizations should update onboarding and MFA registration guidance accordingly."
-      }
-    ],
-    "EndDateTime": "2027-01-29T08:00:00Z",
-    "HasAttachments": false,
-    "Id": "MC1450134",
-    "IsMajorChange": false,
-    "LastModifiedDateTime": "2026-10-27T22:54:39.213Z",
-    "Services": [
-      "Microsoft Entra"
-    ],
-    "Severity": "normal",
-    "StartDateTime": "2026-08-07T21:56:10Z",
-    "Tags": [
-      "Updated message",
-      "Feature update",
-      "User impact",
-      "Admin impact"
-    ],
-    "Title": "Microsoft Entra: Windows Hello for Business and macOS Platform SSO as standalone MFA factors",
-    "ViewPoint": {
-      "IsArchived": null,
-      "IsFavorited": null,
-      "IsRead": null
-    },
-    "Source": "messageCenter",
-    "AdditionalProperties": {}
-  },
-  {
-    "ActionRequiredByDateTime": null,
-    "Attachments": null,
-    "AttachmentsArchive": null,
-    "Body": {
       "Content": "<p>Updated October 27, 2026: We have updated the timeline. Thank you for your patience.</p><p><b><b>What and why</b></b></p><p>We are improving the OneDrive sync experience on Windows desktop to provide clearer, more actionable guidance when file and folder paths exceed the supported 520-character limit. The updated experience will show exactly how many characters a path exceeds the limit and will provide a guided flow to rename or move affected items so they can sync successfully.</p><p>This improvement addresses a common OneDrive sync issue by reducing user confusion, minimizing workflow disruption, and helping users resolve errors faster.</p><p>This update is associated with Microsoft 365 Roadmap ID <a href=\"https://www.microsoft.com//microsoft-365/roadmap?filters=&amp;searchterms=557563\" rel=\"noopener noreferrer\" target=\"_blank\">557563</a>.</p><p><b><b>Rollout schedule</b></b></p><p><b>General Availability (Worldwide): </b>Beginning <b>January 2027</b> (previously<b> </b>end of October 2026) and expected to complete by <b>end of January 2027</b> (previously end of November 2026)</p><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>All users of the OneDrive sync client on Windows desktop</li></ul><p><i>Platforms and services</i></p><ul><li>OneDrive for Business (Windows desktop sync client)</li></ul><p><i>What will happen</i></p><p>Max path errors are one of the most commonly reported issues by OneDrive sync users. Currently, when a file or folder path exceeds the 520-character sync limit, the error message only states how many characters the path exceeds the limit and asks users to shorten it. In addition, File Explorer limitations may prevent users from renaming paths over 260 characters, and the sync client may stop syncing until the issue is resolved.</p><p>As part of this improved error experience, when users encounter max path errors, the sync client will continue running and users will be guided through a custom rename and move experience.</p><p>With this update:</p><ul><li>The sync client will continue running when users encounter max path errors</li><li>Users will be guided through a custom rename and move experience to resolve issues directly</li></ul><p>The rename experience will:</p><ul><li>Show the number of over-limit characters</li><li>Highlight which items in the path can be renamed</li><li>Allow renames even when the path exceeds 260 characters</li></ul><p><i>Screenshot - Custom rename dialog</i></p><p><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/07/19984-1.png\">The move experience will:</p><ul><li>Show over-limit character counts in a guided interface</li><li>Display warning dialogs for over-limit shared items in OneDrive</li><li>Display warning dialogs for over-limit items in shortcuts</li></ul><p>Screenshot - <i>Example warning dialog for overlimit items in shortcuts</i></p><p><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/07/19984-2.png\"></p><p>These enhancements are designed to reduce troubleshooting time and improve the overall sync experience.</p><p><b><b>Action required and recommendations</b></b></p><p>No admin action is required. This update will be automatically available through the OneDrive sync client.</p><p>You may want to:</p><ul><li>Inform your helpdesk and support teams about the improved error messages, as this update should reduce max-path-related support tickets.</li><li>Update internal documentation for resolving OneDrive sync issues if applicable.</li></ul><p><b>Learn more</b></p><ul><li><a href=\"https://support.microsoft.com/OneDrive/fix-lengthy-paths-to-sync-onedrive\" rel=\"noopener noreferrer\" target=\"_blank\">Fix paths that are too long to sync in OneDrive | Microsoft Support</a></li><li><a href=\"https://support.microsoft.com/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint#filenamepathlengthsRestrictions\" rel=\"noopener noreferrer\" target=\"_blank\">Restrictions and limitations in OneDrive and SharePoint | Microsoft Support</a></li></ul><p><b><b>Compliance considerations</b></b></p><p>No compliance considerations identified. This update does not change how customer data is stored, processed, or accessed.</p>",
       "ContentType": "html"
     },
@@ -12735,46 +12838,6 @@
     "AdditionalProperties": {}
   },
   {
-    "ActionRequiredByDateTime": null,
-    "Attachments": null,
-    "AttachmentsArchive": null,
-    "Body": {
-      "Content": "<p>Updated October 26, 2026: We have updated the timeline. Thank you for your patience.&nbsp;</p><p><b><b>What and why</b></b></p><p>Users will soon be able to register a passkey as their first multifactor authentication method. Previously, people had to set up an alternate MFA method like SMS or Voice before they could add a passkey (FIDO2), Windows Hello for Business, macOS Platform SSO. That extra step pushed users toward weaker methods and slowed the move to phishing-resistant sign-in. Now password-only users can go straight to a passkey, making it easier to adopt strong authentication from day one. As part of this work, we will also be enabling Authenticator App passwordless sign-in to be a user's first registered MFA method.&nbsp;</p><p><b><b>Rollout schedule</b></b></p><p>This feature will roll out in phases:&nbsp;</p><p>Phase 1: Support for synced passkeys, Microsoft Entra passkeys on Windows, and FIDO2 security keys.&nbsp;&nbsp;</p><p>General Availability (Worldwide, GCC): We will begin rolling out in early November 2026 (previously late October) and expect to complete by early January 2027 (previously late November 2026).&nbsp;</p><p>Phase 2: Support for Windows Hello for Business, macOS Platform SSO, Authenticator App passkey, and Authenticator App passwordless sign-in.&nbsp;</p><p>General Availability (Worldwide, GCC): We will begin rolling out in early January 2026 and expect to complete by late February 2027.&nbsp;</p><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>Users who have not yet registered a multifactor authentication method</li><li>Identity and security administrators responsible for authentication onboarding and registration policies</li></ul><p><i>Platforms and services</i></p><ul><li>Microsoft Entra ID</li><li>Passkeys (FIDO2)</li><li>Windows Hello for Business</li><li>macOS Platform SSO</li><li>Microsoft Authenticator passwordless sign-in</li></ul><p><i>What will happen</i></p><ul><li>Password-only users will be able to register passkeys or passwordless sign-in as their first MFA method.</li><li>Users will no longer need to register a method such as SMS or voice before registering a passkey (FIDO2), Windows Hello for Business, macOS Platform SSO, or Authenticator passwordless sign-in.</li><li>Organizations may see reduced registration friction and increased adoption of phishing-resistant authentication methods.</li><li>Users who are enabled for passkeys will be prompted to register a passkey by default when completing applicable registration experiences, including those triggered by multifactor authentication (MFA) enforcement and Conditional Access authentication strengths. Security Defaults MFA registration prompts will adopt this experience in January–February 2027.</li></ul><p><b><b>Action required and recommendations</b></b></p><p>No action is required for this change.</p><p>We recommend that administrators:</p><ul><li>Review Conditional Access policies related to security information registration.</li><li>Consider requiring MFA to register security information if additional verification is required by your organization.</li><li>Review your user onboarding and registration guidance and update it as needed to reflect that eligible users may be prompted to register a passkey by default.</li></ul><p>Learn more&nbsp;</p><ul><li>(To be updated closer to rollout) <a href=\"https://learn.microsoft.com/entra/identity/authentication/how-to-register-passkey\" rel=\"noopener noreferrer\" target=\"_blank\">Register a synced passkey (FIDO2) | Authentication | Microsoft Entra ID | Microsoft Learn</a></li></ul><p><b><b>Compliance considerations</b></b></p><table style=\"border: 1px solid #000;\"><tbody><tr><td data-row=\"row-mu1l5vpg-35\">Question</td><td data-row=\"row-mu1l5vpg-35\">Answer</td></tr><tr><td data-row=\"row-mu1l5vpg-36\">Does the change include an admin control?</td><td data-row=\"row-mu1l5vpg-36\">Yes. Administrators can control which authentication methods users are allowed to register through existing Microsoft Entra authentication method policies and Conditional Access policies.</td></tr><tr><td data-row=\"row-mu1l5vpg-37\">Does the change affect access or authentication controls?</td><td data-row=\"row-mu1l5vpg-37\">Yes. The update changes how users register multifactor authentication methods by allowing eligible users to register supported passkeys or passwordless authentication methods as their first MFA method.</td></tr><tr><td data-row=\"row-mu1l5vpg-38\">Can administrators govern the feature through existing Microsoft Entra controls?</td><td data-row=\"row-mu1l5vpg-38\">Yes. Administrators retain control over the feature through Microsoft Entra authentication method policies and Conditional Access configurations.</td></tr></tbody></table>",
-      "ContentType": "html"
-    },
-    "Category": "stayInformed",
-    "Details": [
-      {
-        "Name": "Summary",
-        "Value": "Microsoft Entra will allow users to register passkeys or passwordless sign-in as their first multifactor authentication method, removing the prior requirement to set up alternate MFA methods first. The phased rollout begins November 2026, aiming to simplify strong authentication adoption and reduce registration friction."
-      }
-    ],
-    "EndDateTime": "2027-03-29T07:00:00Z",
-    "HasAttachments": false,
-    "Id": "MC1450133",
-    "IsMajorChange": false,
-    "LastModifiedDateTime": "2026-10-26T20:51:35.007Z",
-    "Services": [
-      "Microsoft Entra"
-    ],
-    "Severity": "normal",
-    "StartDateTime": "2026-08-07T21:55:44Z",
-    "Tags": [
-      "Updated message",
-      "New feature",
-      "User impact",
-      "Admin impact"
-    ],
-    "Title": "Microsoft Entra: Users can register a passkey or passwordless sign-in as their first multifactor authentication method",
-    "ViewPoint": {
-      "IsArchived": null,
-      "IsFavorited": null,
-      "IsRead": null
-    },
-    "Source": "messageCenter",
-    "AdditionalProperties": {}
-  },
-  {
     "ActionRequiredByDateTime": "2026-11-01T07:00:00Z",
     "Attachments": null,
     "AttachmentsArchive": null,
@@ -12949,7 +13012,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1523087\",\"Platform\":\"IOS\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799156Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1523087\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799158Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1523087\",\"Platform\":\"IOS\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499745Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"},{\"RoadmapId\":0,\"McPostId\":\"MC1523087\",\"Platform\":\"All\",\"Status\":\"InRollout\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499746Z\",\"LatestRing\":\"StandardRelease\",\"TenantRolloutRing\":\"StandardRelease\"}]}"
       },
       {
         "Name": "Summary",
@@ -12999,7 +13062,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1523086\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1798886Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1523086\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1798887Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1523086\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499584Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1523086\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499585Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -14029,7 +14092,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1473153\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800517Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1473153\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.180052Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1473153\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800522Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1473153\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500605Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1473153\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500606Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1473153\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500607Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -14413,7 +14476,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1419798\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801904Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1419798\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801906Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1419798\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1801907Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1419798\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501479Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1419798\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.450148Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1419798\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4501481Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -15747,7 +15810,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1404321\",\"Platform\":\"IOS\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1798269Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1404321\",\"Platform\":\"All\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1798281Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1404321\",\"Platform\":\"IOS\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499189Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1404321\",\"Platform\":\"All\",\"Status\":\"Scheduled\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4499192Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -15822,53 +15885,6 @@
       "User impact"
     ],
     "Title": "Outlook (new): Right-click to customize the classic ribbon",
-    "ViewPoint": {
-      "IsArchived": null,
-      "IsFavorited": null,
-      "IsRead": null
-    },
-    "Source": "messageCenter",
-    "AdditionalProperties": {}
-  },
-  {
-    "ActionRequiredByDateTime": null,
-    "Attachments": null,
-    "AttachmentsArchive": null,
-    "Body": {
-      "Content": "<p>Updated October 2, 2026: We have updated the timeline. Thank you for your patience.</p><p><b><b>Introduction</b></b></p><p>We’re introducing the <i>Agent Dashboard</i>, a new dashboard available as part of <i>Copilot Analytics</i> in Microsoft Viva. This dashboard provides visibility into key agent adoption trends and associated Copilot credit usage. It supports insights into agents used within Microsoft 365 Copilot, which may be:</p><ul><li>Built using Microsoft Copilot Studio, SharePoint, or the Microsoft 365 Agents Toolkit</li><li>Built by employees, your organization, Microsoft, or Microsoft partners</li></ul><p>This release also enhances the <i>Adoption </i>tab of the <i>Copilot Dashboard</i>, allowing users to view agent insights directly and access the <i>Agent Dashboard</i> for deeper analysis.</p><p><b><b>When this will happen:</b></b></p><ul><li><b>Public Preview (Worldwide):</b> Begins rolling out in early February 2026 (previously January), expected to complete by mid-February 2026 (previously end of January).</li><li><b>General Availability (Worldwide):</b> Begins rolling out in February 2026 (previously late October), expected to complete February 2026 (previously early November).</li></ul><p><b><b>How this affects your organization:</b></b></p><p><b>Who is affected:</b></p><ul><li>Leaders, delegates, adoption specialists, and administrators using Microsoft Viva Insights</li><li>Tenants with at least 50 Microsoft 365 Copilot licenses assigned</li></ul><p><b>What will happen:</b></p><ul><li>A new <i>Agent Dashboard</i> will be available in Viva Insights under <i>Copilot Analytics</i></li><li>Users will find:<ul><li>Key adoption metrics with historical trends (up to 6 months):<ul><li>Number of active agents</li><li>Number of active agent users</li><li>Number of agent responses</li><li>Copilot credits used</li><li>Number of users using Copilot credits</li><li>Percentage of Copilot users using agents</li></ul></li><li>Screenshot 1: <i>Key adoption metrics with historical trends, including active agents, active users, agent responses, and Copilot credit usage.</i></li><li><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2025/10/18957-1-hero-cards.png\" alt=\"user settings\"></li><li>Monthly and weekly user retention trends, with comparison across groups</li></ul></li><li>Screenshot 2: <i>Monthly and weekly user retention trends, with comparison across groups.</i><ul><li><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2025/10/18957-2-returning-users-l2-page-2.png\" alt=\"user settings\">Top agents based on the following, with the ability to dive deeper into specific agents:<ul><li>Active user count</li><li>Agent responses</li><li>Copilot credits consumed</li></ul></li><li>Screenshot 3: <i>Agent highlights along with a table of top agents, each with active usage metrics and the ability to dive deeper.</i></li><li><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2025/10/18957-agent-highlights.png\" alt=\"user settings\"></li><li></li><li>Screenshot 4: <i>Individual agent deep dive page with key adoption metrics and trends over time</i>.</li><li><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2025/10/18957-l2-agent-page.png\" alt=\"user settings\"></li></ul></li><li>Minimum group size threshold must be met for agent activity insights.</li><li>Learn more: <a href=\"https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings#minimum-group-size\" rel=\"noopener noreferrer\" target=\"_blank\">Configure manager settings</a></li><li>The Adoption tab of the Copilot Dashboard will also include:<ul><li>Contextual insights on how Copilot users are leveraging agents and credits</li><li>Direct entry points to the Agent Dashboard</li></ul></li><li>Screenshot 5:<i> Entry points to the Agent Dashboard from the Copilot Dashboard Adoption tab, including agent usage and Copilot credit usage insights.</i></li><li><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2025/10/18957-5-entry-points.png\" alt=\"user settings\"></li><li><b><b>What you can do to prepare:</b></b><ul><li>Review and assess the impact for your organization</li><li>Manage access to the <i>Agent Dashboard</i> using VFAM controls at user, group, and tenant levels (nested under Viva Insights Web app VFAM controls)</li><li>Consider reviewing with your works council</li><li>Update training and documentation as needed</li><li>Additional details will be available on MS Learn once this functionality is released, in a separate <i>Agent Dashboard section</i>: <a href=\"https://learn.microsoft.com/en-us/viva/insights/copilot-analytics-introduction\" rel=\"noopener noreferrer\" target=\"_blank\">Copilot Analytics introduction</a></li></ul></li><li></li><li><b><b>Compliance considerations:</b></b></li><li>No compliance considerations identified, review as appropriate for your organization.</li><li></li><li></li></ul>",
-      "ContentType": "html"
-    },
-    "Category": "planForChange",
-    "Details": [
-      {
-        "Name": "RoadmapIds",
-        "Value": "506749"
-      },
-      {
-        "Name": "Summary",
-        "Value": "Microsoft Viva Copilot Analytics introduces a new Agent Dashboard for tracking agent adoption trends and Copilot credit usage, rolling out publicly in February 2026. It offers detailed metrics, retention trends, and agent insights, accessible via Viva Insights, with controls for managing access and no identified compliance issues."
-      },
-      {
-        "Name": "Platforms",
-        "Value": "Web"
-      }
-    ],
-    "EndDateTime": "2027-03-31T07:00:00Z",
-    "HasAttachments": false,
-    "Id": "MC1166852",
-    "IsMajorChange": true,
-    "LastModifiedDateTime": "2026-10-02T23:35:46.11Z",
-    "Services": [
-      "Microsoft Viva"
-    ],
-    "Severity": "normal",
-    "StartDateTime": "2025-10-06T23:01:28Z",
-    "Tags": [
-      "Updated message",
-      "New feature",
-      "Admin impact"
-    ],
-    "Title": "Microsoft Viva Copilot Analytics launches new agent dashboard",
     "ViewPoint": {
       "IsArchived": null,
       "IsFavorited": null,
@@ -18620,7 +18636,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800722Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800724Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800725Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800727Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800729Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"Android\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500725Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500726Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"IOS\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500727Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500728Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1454114\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500729Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -19484,7 +19500,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799985Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799988Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799991Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1799994Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500263Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500264Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500265Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1183611\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500266Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
@@ -19791,7 +19807,7 @@
       },
       {
         "Name": "FeatureStatusJson",
-        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800316Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800318Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800319Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-11T21:08:20.1800321Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
+        "Value": "{\"0\":[{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"Desktop\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500476Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"Linux\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500477Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"Mac\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500478Z\",\"LatestRing\":null,\"TenantRolloutRing\":null},{\"RoadmapId\":0,\"McPostId\":\"MC1253752\",\"Platform\":\"All\",\"Status\":\"FeatureRolloutStatusNotSupported\",\"LastUpdateTime\":\"2026-12-12T00:24:05.4500479Z\",\"LatestRing\":null,\"TenantRolloutRing\":null}]}"
       },
       {
         "Name": "Summary",
